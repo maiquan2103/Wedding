@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản lý khách mời</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Trang riêng cho cô dâu chú rể: danh sách khách mời và link mời riêng, lưu trong Google Sheet (tab KhachMoi) */
+body{padding:28px 0 70px}
+.wrap{max-width:560px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 16px;margin-top:14px}
+.f{display:grid;gap:6px;font:400 13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.in{font:15px/1.4 "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;box-sizing:border-box}
+.status{font:400 13px/1.5 "Be Vietnam Pro",sans-serif;margin:10px 0 0;color:var(--soft)}
+.status.err{color:var(--red)}
+.btn.sm{min-height:36px;padding:0 16px;font-size:13px;margin:0}
+/* Khối khách mời */
+.title{font:500 34px/1.1 "Cormorant Garamond",serif;margin:0}
+.count{font:400 13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--soft);margin-top:4px}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bar button{border:0;border-right:1px solid var(--line);background:none;padding:12px 4px;font:500 12px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.bar button:last-child{border-right:0}
+.bar button:hover{background:var(--bg)}
+.lead2{font-size:17px;line-height:1.55;color:var(--soft);margin:16px 0 0}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 14px;margin-top:16px}
+.box-t{font:500 14px/1.4 "Be Vietnam Pro",sans-serif}
+.box-h{font:400 12px/1.5 "Be Vietnam Pro",sans-serif;color:var(--soft);margin:4px 0 12px}
+.add{display:grid;grid-template-columns:1fr auto;gap:8px}
+.add select{grid-column:1/-1}
+.addbtn{min-height:46px!important;padding:0 20px!important}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font:400 12px/1.4 "Be Vietnam Pro",sans-serif}
+.links a,.links label{color:var(--rose);text-decoration:underline;cursor:pointer}
+.preview{font:400 13px/1.5 "Be Vietnam Pro",sans-serif;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--paper);border:1px dashed var(--line)}
+.preview .row{display:flex;gap:8px;margin-top:8px}
+.tools{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.tools select{width:auto}
+#list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+#list>li{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.r{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;min-height:46px}
+.r-name{flex:1;min-width:0;text-align:left;border:0;background:none;padding:8px 0;font:500 15px/1.3 "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.yes{background:#5d9457}.dot.no{background:#c0675b}
+.sent{flex:none;font:400 11px/1 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.ic{flex:none;width:38px;height:38px;border:0;border-radius:6px;background:none;color:var(--soft);font-size:18px;line-height:1;cursor:pointer}
+.ic:hover{background:var(--bg);color:var(--ink)}
+.ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.d{padding:2px 14px 14px;border-top:1px dashed var(--line);font:400 12px/1.6 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.d .lk{word-break:break-all;color:var(--ink);margin-top:8px}
+.d .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.d .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.d .grid .wide{grid-column:1/-1}
+.empty{text-align:center;color:var(--soft);font-style:italic;padding:18px 0;border:0!important;background:none!important}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font:400 11px/1 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="card" id="connect">
+    <div class="f" style="gap:12px">
+      <label class="f">Địa chỉ thiệp<input class="in" id="base" placeholder="https://ten-mien-cua-ban/"></label>
+    </div>
+    <div style="margin-top:12px"><button class="btn solid sm" id="load" type="button">Mở danh sách</button></div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="card" id="guestCard" hidden>
+    <h1 class="title">Khách mời</h1>
+    <div class="count"><span id="count">0 khách mời</span> · <a href="#" id="showConnect" style="color:var(--soft)">Kết nối</a></div>
+    <div class="bar">
+      <button id="export" type="button">Tải Excel</button>
+      <button id="copyAll" type="button">Sao chép tất cả</button>
+      <button id="delAll" type="button">Xoá tất cả</button>
+    </div>
+    <p class="lead2">Mỗi khách mời có một liên kết riêng — thiệp sẽ chào đúng tên họ và tự điền tên khi khách xác nhận tham dự. Thêm tên, sao chép liên kết và gửi qua Zalo hay Messenger.</p>
+
+    <div class="box">
+      <div class="box-t">Danh sách khách mời</div>
+      <div class="box-h">Nhập tên rồi bấm Thêm (hoặc Enter). Dán cả danh sách (tối đa 500 tên) cũng được. Tên giữ chữ, số và dấu tiếng Việt khi lưu.</div>
+      <div class="add">
+        <input class="in" id="aName" placeholder="Nhập tên khách" enterkeyhint="send" autocomplete="off">
+        <button class="btn solid sm addbtn" id="addBtn" type="button">Thêm</button>
+        <select class="in" id="aSide" aria-label="Khách mời của"><option>Nhà trai</option><option>Nhà gái</option><option>Cả hai</option></select>
+      </div>
+      <div class="links">
+        <label for="file">Nhập từ file Excel</label><input id="file" type="file" accept=".xlsx,.xls,.csv" hidden>
+        <a id="tpl" role="button" tabindex="0">Tải file mẫu</a>
+      </div>
+      <div class="preview" id="preview" hidden></div>
+
+      <div class="tools">
+        <input class="in" id="q" type="search" placeholder="Tìm khách…">
+        <select class="in" id="filter" aria-label="Lọc">
+          <option value="">Tất cả</option><option value="Nhà trai">Nhà trai</option><option value="Nhà gái">Nhà gái</option>
+          <option value="yes">Sẽ đến</option><option value="no">Không đến</option><option value="wait">Chưa trả lời</option><option value="unsent">Chưa gửi</option>
+        </select>
+      </div>
+      <div class="legend"><span><i class="dot yes"></i>Sẽ đến</span><span><i class="dot no"></i>Không đến</span><span><i class="dot"></i>Chưa trả lời</span></div>
+      <ul id="list"></ul>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const C=window.WEDDING_CONFIG, API=C.rsvpSheet, MAX=500;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)};
+const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m);return true}catch(_){toast('Không sao chép được');return false}};
+const setStatus=(m,err)=>{$('status').textContent=m;$('status').classList.toggle('err',!!err)};
+const store={get:k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+
+// Mặc định là trang thiệp cùng thư mục; mở bằng file trên máy (file://) thì phải trỏ thẳng tới index.html
+const defBase=new URL(location.protocol==='file:'?'index.html':'./',location.href).href;
+$('base').value=store.get('ql-base')||defBase;
+
+let guests=[],rsvps=[],open='';
+// "Đã gửi" đánh dấu khi bạn sao chép link hoặc lời mời của khách (lưu trên máy này)
+let sent=new Set(JSON.parse(store.get('ql-sent')||'[]'));
+const markSent=codes=>{codes.forEach(c=>sent.add(c));store.set('ql-sent',JSON.stringify([...sent]))};
+
+const base=()=>{let b=$('base').value.trim()||defBase;return b.endsWith('/')||/\.html?$/.test(b)?b:b+'/'};
+const link=g=>base()+'?to='+encodeURIComponent(g.code);
+const D=C.date?new Date(C.date):null;
+const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const p2=n=>String(n).padStart(2,'0');
+const when=D&&!isNaN(D)?` vào ${WD[D.getDay()]}, ngày ${p2(D.getDate())}.${p2(D.getMonth()+1)}.${D.getFullYear()}`:'';
+const inviteText=g=>`Trân trọng kính mời ${g.name} đến chung vui trong ngày cưới của Mai Quân & Mai Ly${when}.\nThiệp mời: ${link(g)}`;
+
+/* Gọi Apps Script: GET đọc, POST text/plain để không phải hỏi trước CORS */
+const api={
+  get:p=>fetch(API+'?'+new URLSearchParams(p)).then(r=>r.json()),
+  post:b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,base:base()})}).then(r=>r.json())
+};
+const guard=d=>{if(d.error)throw new Error(d.error);return d};
+
+/* Xác nhận mới nhất của từng mã link */
+const latest=()=>{const m={};rsvps.forEach(r=>{const k=r.invite.trim().toLowerCase();if(k&&(!m[k]||r.time>m[k].time))m[k]=r});return m};
+const stateOf=(g,L)=>{const r=L[g.code.toLowerCase()];if(!r)return{k:'wait',t:'Chưa trả lời'};
+  return /^c/i.test(r.go)?{k:'yes',t:'Sẽ đến'+(r.num?' · '+r.num:''),r}:{k:'no',t:'Không đến',r}};
+const ICON_COPY='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+
+function render(){
+  const L=latest(),q=$('q').value.trim().toLowerCase(),f=$('filter').value;
+  let yes=0,people=0;guests.forEach(g=>{const s=stateOf(g,L);if(s.k==='yes'){yes++;people+=parseInt(s.r.num)||1}});
+  const nSent=guests.filter(g=>sent.has(g.code)).length;
+  $('count').textContent=`${guests.length} khách mời · ${nSent} đã gửi · ${yes} sẽ đến (${people} người)`;
+  const shown=guests.filter(g=>{const s=stateOf(g,L);
+    if(f==='unsent'){if(sent.has(g.code))return false}else if(f&&f!==s.k&&f!==g.side)return false;
+    return !q||[g.name,g.code,g.note,g.side].join(' ').toLowerCase().includes(q)}).reverse();
+  $('list').innerHTML=shown.length?shown.map(g=>{const s=stateOf(g,L),o=open===g.code;return `<li data-code="${esc(g.code)}">
+    <div class="r"><i class="dot ${s.k}" title="${esc(s.t)}"></i><button class="r-name" data-act="toggle" aria-expanded="${o}">${esc(g.name)}</button>
+    ${sent.has(g.code)?'<span class="sent">đã gửi</span>':''}
+    <button class="ic" data-act="link" title="Sao chép link" aria-label="Sao chép link của ${esc(g.name)}">${ICON_COPY}</button>
+    <button class="ic" data-act="del" title="Xoá" aria-label="Xoá ${esc(g.name)}">×</button></div>
+    ${o?`<div class="d"><div class="lk">${esc(link(g))}</div><div>${esc(g.side||'—')} · ${esc(s.t)}${s.r&&s.r.event?' · '+esc(s.r.event):''}</div>
+      ${g.note?`<div>Ghi chú: ${esc(g.note)}</div>`:''}${s.r&&s.r.msg?`<div>Lời chúc: “${esc(s.r.msg)}”</div>`:''}
+      <div class="act"><button class="btn solid sm" data-act="msg">Sao chép lời mời</button><a class="btn sm" href="${esc(link(g))}" target="_blank" rel="noopener">Xem thiệp</a><button class="btn sm" data-act="edit">Sửa</button></div></div>`:''}</li>`}).join('')
+    :`<li class="empty">${guests.length?'Không có khách nào khớp.':'Chưa có khách nào. Nhập tên ở ô phía trên rồi nhấn Enter.'}</li>`;
+}
+
+async function load(){
+  if(!/^https:\/\/script\.google\.com\//.test(API||''))return setStatus('Chưa có link Apps Script trong config.js (rsvpSheet).',true);
+  store.set('ql-base',$('base').value.trim());
+  setStatus('Đang mở danh sách…');
+  try{const d=guard(await api.get({action:'list',base:base()}));guests=d.guests||[];rsvps=d.rsvps||[];
+    $('guestCard').hidden=false;$('connect').hidden=true;render();setStatus('Đã kết nối Google Sheet.')}
+  catch(e){setStatus(e.message==='Failed to fetch'?'Không kết nối được Apps Script. Kiểm tra lại bản triển khai mới nhất.':e.message,true)}
+}
+$('load').onclick=load;
+$('showConnect').onclick=e=>{e.preventDefault();$('connect').hidden=!$('connect').hidden};
+
+async function save(body,okMsg){
+  try{const d=guard(await api.post(body));guests=d.guests||guests;render();toast(okMsg);return true}
+  catch(e){toast(e.message==='Failed to fetch'?'Không lưu được, kiểm tra mạng rồi thử lại.':e.message);return false}
+}
+const addMany=async list=>{list=list.slice(0,MAX);if(!list.length)return;
+  const side=$('aSide').value;list.forEach(g=>{if(!g.side)g.side=side});
+  if(await save({action:'add',guests:list},list.length>1?'Đã thêm '+list.length+' khách':'Đã thêm '+list[0].name)){$('aName').value=''}};
+
+/* Ô nhập: Enter thêm một khách; dán nhiều dòng thì thêm cả danh sách */
+const addTyped=()=>{const name=$('aName').value.trim();if(name)addMany([{name}]);else $('aName').focus()};
+$('aName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();addTyped()}});
+$('addBtn').onclick=addTyped;
+$('aName').addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');
+  if(/[\r\n\t]/.test(t.trim())){e.preventDefault();const list=fromRows(t.split(/\r?\n/).map(l=>l.split('\t')));
+    if(list.length>MAX)toast('Chỉ thêm '+MAX+' tên đầu tiên');addMany(list)}});
+
+/* Đọc bảng nhập: tự nhận hàng tiêu đề, nếu không có thì cột 1 = Họ tên, cột 2 = Khách mời của, cột 3 = Ghi chú */
+const SIDES={'trai':'Nhà trai','gai':'Nhà gái','gái':'Nhà gái','ca hai':'Cả hai','cả hai':'Cả hai'};
+const normSide=s=>{s=String(s||'').trim();const k=s.toLowerCase().replace(/^nhà\s*|^nha\s*/,'');return SIDES[k]||s};
+function fromRows(rows){
+  rows=rows.map(r=>r.map(c=>String(c??'').trim())).filter(r=>r.some(Boolean));
+  if(!rows.length)return [];
+  let iN=0,iS=1,iG=2;const h=rows[0].map(c=>c.toLowerCase());
+  if(h.some(c=>c.includes('tên'))){iN=h.findIndex(c=>c.includes('tên'));iS=h.findIndex(c=>c.includes('khách mời của')||c.includes('bên'));iG=h.findIndex(c=>c.includes('ghi chú'));rows=rows.slice(1)}
+  return rows.map(r=>({name:r[iN]||'',side:iS>=0?normSide(r[iS]):'',note:iG>=0?r[iG]||'':''})).filter(g=>g.name);
+}
+function showPreview(list){
+  const p=$('preview');p.hidden=false;
+  if(!list.length){p.textContent='Không đọc được tên khách nào trong file.';return}
+  p.innerHTML=`Đọc được <b>${list.length}</b> khách${list.length>MAX?` (chỉ thêm ${MAX} tên đầu)`:''}: ${esc(list.slice(0,5).map(g=>g.name).join(', '))}${list.length>5?'…':''}
+    <div class="row"><button class="btn solid sm" id="doImport" type="button">Thêm vào danh sách</button><button class="btn sm" id="noImport" type="button">Huỷ</button></div>`;
+  $('doImport').onclick=async()=>{await addMany(list);p.hidden=true;$('file').value=''};
+  $('noImport').onclick=()=>{p.hidden=true;$('file').value=''};
+}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});showPreview(fromRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''})))}
+  catch(_){toast('Không đọc được file này')}};
+const template=()=>{const ws=XLSX.utils.aoa_to_sheet([['Họ tên','Khách mời của','Ghi chú'],['Nguyễn Văn A','Nhà trai','Bạn đại học'],['Gia đình cô Lan','Nhà gái','Có 2 bé']]);
+  ws['!cols']=[{wch:28},{wch:16},{wch:30}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'KhachMoi');XLSX.writeFile(wb,'mau-khach-moi.xlsx')};
+$('tpl').onclick=template;$('tpl').onkeydown=e=>{if(e.key==='Enter')template()};
+
+/* Thanh công cụ */
+$('export').onclick=()=>{const L=latest();
+  const rows=[['Họ tên','Khách mời của','Ghi chú','Link mời','Đã gửi','Trạng thái','Buổi','Lời chúc']].concat(guests.map(g=>{const s=stateOf(g,L);return [g.name,g.side,g.note,link(g),sent.has(g.code)?'Đã gửi':'',s.t,s.r?s.r.event:'',s.r?s.r.msg:'']}));
+  const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:26},{wch:14},{wch:24},{wch:50},{wch:10},{wch:16},{wch:26},{wch:40}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'KhachMoi');XLSX.writeFile(wb,'danh-sach-khach-moi.xlsx')};
+$('copyAll').onclick=async()=>{if(!guests.length)return toast('Danh sách đang trống');
+  if(await copy(guests.map(g=>g.name+': '+link(g)).join('\n'),'Đã sao chép link của '+guests.length+' khách')){markSent(guests.map(g=>g.code));render()}};
+$('delAll').onclick=()=>{if(!guests.length)return;
+  if(confirm('Xoá toàn bộ '+guests.length+' khách mời? Link đã gửi sẽ không còn hiện tên khách. Không thể hoàn tác.'))
+    save({action:'delete',codes:guests.map(g=>g.code)},'Đã xoá toàn bộ danh sách')};
+$('q').oninput=render;$('filter').onchange=render;$('base').onchange=()=>{store.set('ql-base',$('base').value.trim());render()};
+
+/* Nút trên từng khách */
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const li=b.closest('li'),g=guests.find(x=>x.code===li.dataset.code);if(!g)return;
+  const act=b.dataset.act;
+  if(act==='toggle'){open=open===g.code?'':g.code;render()}
+  else if(act==='link'){if(await copy(link(g),'Đã sao chép link của '+g.name)){markSent([g.code]);render()}}
+  else if(act==='msg'){if(await copy(inviteText(g),'Đã sao chép lời mời cho '+g.name)){markSent([g.code]);render()}}
+  else if(act==='del'){if(confirm('Xoá "'+g.name+'" khỏi danh sách?'))save({action:'delete',codes:[g.code]},'Đã xoá '+g.name)}
+  else if(act==='edit'){
+    li.querySelector('.d').innerHTML=`<div class="grid"><label class="f wide">Họ tên<input class="in eName" value="${esc(g.name)}"></label>
+      <label class="f">Khách mời của<select class="in eSide">${['Nhà trai','Nhà gái','Cả hai'].map(s=>`<option${s===g.side?' selected':''}>${s}</option>`).join('')}</select></label>
+      <label class="f">Ghi chú<input class="in eNote" value="${esc(g.note)}"></label></div>
+      <div style="margin-top:8px">Link giữ nguyên, khách đã nhận link vẫn mở được.</div>
+      <div class="act"><button class="btn solid sm" data-act="saveEdit">Lưu</button><button class="btn sm" data-act="toggle">Huỷ</button></div>`;
+  }
+  else if(act==='saveEdit'){const name=li.querySelector('.eName').value.trim();if(!name)return;
+    if(await save({action:'update',code:g.code,name,side:li.querySelector('.eSide').value,note:li.querySelector('.eNote').value.trim()},'Đã lưu '+name)){open='';render()}}
+});
+
+load();
+}
+</script>
+</body>
+</html>

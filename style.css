@@ -1,0 +1,233 @@
+/* VOICE: tender, formal, unhurried — a wedding letter, not a web app.
+   IDEA: a washi-paper invitation from the couple's Asakusa kimono shoot: ivory paper, sumi ink, one vermilion seal.
+   PICTURE: their own photographs, full-bleed, with a red 囍 hanko stamped on the paper.
+   COLOUR and TYPE: ivory washi / sumi ink / temple vermilion / muted gold; Great Vibes for names, Cormorant for text, Be Vietnam Pro for small labels.
+   LAYOUT: one narrow column (max 560px) like a folded card, full-bleed photo bands between paper sections. */
+:root{color-scheme:light;--blush:#f6dfd9;--rose:#b0685c;--bg:light-dark(#f6f1e7,#15120f);--paper:light-dark(#fbf8f1,#1d1915);--ink:light-dark(#231d18,#efe7da);--soft:light-dark(#6d5f52,#b9ab98);--red:light-dark(#b0685c,#b0685c);--gold:light-dark(#9c7d52,#c9a875);--line:light-dark(#e2d8c7,#3a322a)}
+/* Thiệp cưới luôn dùng tông sáng ấm, kể cả khi máy đang để giao diện tối */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1}
+.lbl{font:400 13px/1.5 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.04em;color:var(--soft)}
+h2{font-size:clamp(34px,8vw,46px);margin:0 0 6px;text-align:center;color:var(--ink)}
+.center{text-align:center}
+.seigaiha{background-color:var(--paper);background-image:radial-gradient(circle at 100% 150%,transparent 24%,var(--line) 25%,transparent 26%,transparent 34%,var(--line) 35%,transparent 36%),radial-gradient(circle at 0 150%,transparent 24%,var(--line) 25%,transparent 26%,transparent 34%,var(--line) 35%,transparent 36%);background-size:56px 28px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}.rv.in{opacity:1;transform:none}
+.tbd{color:var(--soft);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:var(--bg)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* Màn hình ngang (PC): hiện trọn ảnh dọc, hai bên là chính ảnh đó làm mờ */
+@media (min-aspect-ratio:1/1){
+  .hero img.main{object-fit:contain;object-position:50% 50%}
+}
+/* Màn hình đủ rộng: đưa chữ sang khoảng trống bên phải ảnh để không che người */
+@media (min-aspect-ratio:3/2){
+  .hero{align-items:center;--side:calc((100vw - 100svh*2/3)/2)}
+  .hero .in{justify-self:end;box-sizing:border-box;width:var(--side);padding:0 24px;color:var(--ink);text-shadow:none}
+  .hero h1{font-size:clamp(48px,calc(var(--side)*.21),96px)}
+  .hero .dt{font-size:clamp(16px,calc(var(--side)*.045),21px)}
+}
+.hero .in{position:relative;z-index:1;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 16px rgba(0,0,0,.4);padding:0 20px clamp(48px,9vh,90px)}
+.hero .sd{font:400 13px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.3em;opacity:.9}
+.hero h1{font-size:clamp(58px,16vw,96px);margin:14px 0 6px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1 span{display:block;font-size:.5em;margin:-.05em 0}
+.hero .dt{font-size:21px;letter-spacing:.08em}
+.invite{padding:64px 0 56px}
+.seal{width:84px;height:84px;margin:0 auto 18px;display:block}
+.invite .title{font:500 15px/1.6 "Be Vietnam Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);text-align:center;margin:0}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:30px -10px 8px;text-align:center}
+.fam h3{margin:0 0 6px;font:500 13px/1.4 "Be Vietnam Pro",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.fam p{margin:0;font-size:clamp(13px,4.1vw,18px);white-space:nowrap}
+.lead{text-align:center;font-size:20px;font-style:italic;color:var(--soft);margin:26px 0 30px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.pair figure{margin:0}
+.pair .ph{aspect-ratio:3/4.4;overflow:hidden;border-radius:999px 999px 6px 6px;box-shadow:0 14px 30px -18px rgba(40,25,10,.6)}
+.pair .ph img{width:100%;height:100%;object-fit:cover}
+.pair figure:last-child{margin-top:46px}
+.pair figcaption{text-align:center;margin-top:12px}
+.pair .role{font:400 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pair .nm{font-size:clamp(34px,9vw,44px);color:var(--ink);margin-top:6px}
+.events{padding:64px 0}
+/* Thẻ sự kiện: giấy ngà ửng hồng, khung đôi vàng hồng với góc kiểu kumiko,
+   chữ 囍 in chìm phía sau, nhãn hồng phấn và dải sóng seigaiha dưới đáy. */
+.ev{position:relative;overflow:hidden;margin-top:22px;padding:34px 26px 64px;text-align:center;background:var(--paper);border:1px solid color-mix(in srgb,var(--rose) 45%,transparent);box-shadow:0 10px 30px -18px rgba(150,80,70,.45)}
+.ev::before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--rose) 40%,transparent);pointer-events:none}
+.ev::after{content:"";position:absolute;left:7px;right:7px;bottom:7px;height:52px;pointer-events:none;--w:color-mix(in srgb,var(--rose) 28%,transparent);
+  background-image:radial-gradient(circle at 100% 150%,transparent 24%,var(--w) 25%,transparent 26%,transparent 34%,var(--w) 35%,transparent 36%),radial-gradient(circle at 0 150%,transparent 24%,var(--w) 25%,transparent 26%,transparent 34%,var(--w) 35%,transparent 36%);background-size:40px 20px;
+  -webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+.ev>*{position:relative;z-index:1}
+.ev .wm{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);font:400 210px/1 serif;color:var(--blush);opacity:.55;pointer-events:none}
+.ev .cn{position:absolute;width:26px;height:26px;fill:none;stroke:var(--rose);stroke-width:1.4;z-index:1}
+.ev .c-tl{top:12px;left:12px}.ev .c-tr{top:12px;right:12px;transform:scaleX(-1)}
+.ev .c-bl{bottom:12px;left:12px;transform:scaleY(-1)}.ev .c-br{bottom:12px;right:12px;transform:scale(-1)}
+.ev h3{display:inline-block;margin:0 0 18px;padding:5px 22px 6px;border-radius:999px;background:var(--blush);color:var(--rose);font:italic 600 19px/1.3 "Cormorant Garamond",serif;letter-spacing:.02em}
+.ev .k{font:italic 400 17px/1.4 "Cormorant Garamond",serif;color:var(--soft)}
+.ev .place{font-size:clamp(28px,8vw,36px);font-weight:600;line-height:1.2;color:var(--ink);margin:8px 0 4px}
+.ev .hall{font-size:17px;color:var(--soft)}
+.ev .addr{font-size:18px;font-style:italic;line-height:1.45;color:var(--ink);margin:4px auto 22px;max-width:300px}
+.ev .when{margin:4px 0 12px;line-height:1.1;color:var(--rose)}
+.ev .dayrow{display:flex;justify-content:center;align-items:center;max-width:280px;margin:0 auto;padding:8px 0;border-top:3px double var(--rose);border-bottom:3px double var(--rose)}
+.ev .dayrow span+span{border-left:1px solid var(--rose);margin-left:14px;padding-left:14px}
+.ev .map{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--rose);font:500 13px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.04em;color:#fff;text-decoration:none}
+.ev .map svg{width:16px;height:16px;fill:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--red);color:var(--red);background:transparent;font:500 14px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;margin-top:16px}
+.btn.solid{background:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* Lịch và lời cảm ơn nằm trên ảnh; ảnh được làm tối (lịch) hoặc phủ tối phần dưới (lời cảm ơn) cho chữ trắng nổi rõ */
+.cal{position:relative;color:var(--ink);padding:30px 0;overflow:hidden;background:var(--bg)}
+.cal>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.45)}
+/* Màn hình ngang: dời khung chữ sang trái để không che hai bạn trong ảnh */
+@media (min-aspect-ratio:5/4){
+  .cal{display:flex;padding:72px 3vw}
+  .cal .wrap{margin:0;max-width:440px}
+}
+.cal .wrap{position:relative;z-index:1;box-sizing:border-box;width:calc(100% - 32px);max-width:440px;padding:6px 16px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
+.cal h2{color:#fff;font-size:clamp(30px,7vw,40px);margin:0}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0;text-align:center;margin-top:8px;font-size:19px}
+.grid7 .wd{font:400 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8;padding-bottom:6px}
+.grid7 .d{height:30px;display:grid;place-items:center;position:relative;font:300 16px/1 "Be Vietnam Pro",sans-serif}
+.grid7 .on{color:#fff;font-weight:500;z-index:0}
+.grid7 .on::before{content:"";position:absolute;width:30px;height:30px;border-radius:50%;background:var(--red);z-index:-1;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;text-align:center}
+.cd div{border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:7px 4px}
+.cd b{display:block;font-size:clamp(22px,6vw,30px);font-weight:400;line-height:1.1}
+.cd span{font:400 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;opacity:.85}
+.cal .note{text-align:center;font-style:italic;font-size:20px;margin-top:16px}
+.tl{padding:64px 0}
+/* Timeline: các mốc nằm ngang, biểu tượng trên, giờ và tên bên dưới */
+.tl ol{list-style:none;margin:30px -12px 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-around;gap:6px}
+.tl li{text-align:center;white-space:nowrap}
+.tl .ic{display:block;width:clamp(46px,14vw,64px);height:clamp(46px,14vw,64px);margin:0 auto 10px;fill:none;stroke:var(--soft);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.tl time{display:block;color:var(--soft)}
+.tl .what{font-size:clamp(14px,4.2vw,20px);line-height:1.3;margin-top:4px}
+.tl .what small{display:block;margin-top:2px;font:400 11px/1.35 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.gal{padding:56px 0 64px;background:var(--paper)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(22px,calc(50vw - 260px)) 6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 min(78vw,400px);aspect-ratio:2/3;scroll-snap-align:center;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:zoom-in;background:var(--line)}
+.strip button.land{flex-basis:min(92vw,560px);aspect-ratio:3/2}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.strip button:hover img{transform:scale(1.03)}
+/* PC: băng ảnh trượt ngang trải hết bề rộng màn hình, ảnh đầu sát mép trái (chỉ chừa 32px) */
+@media (min-width:900px){
+  .strip{--edge:32px;padding:20px var(--edge) 6px;scroll-padding-inline:var(--edge)}
+  .strip button{flex-basis:340px;scroll-snap-align:start}
+  .strip button.land{flex-basis:510px}
+}
+.gnav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}
+.gnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(246,241,231,.94)}
+dialog img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:4px}
+dialog .x{position:fixed;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(35,29,24,.55);color:#fff;font-size:24px;cursor:pointer}
+dialog .lr{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(35,29,24,.55);color:#fff;font-size:22px;cursor:pointer}
+.rsvp{padding:64px 0}
+.rsvp form{display:grid;gap:12px;margin-top:22px}
+[hidden]{display:none!important}
+.rsvp label{font:400 13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--soft);display:grid;gap:6px}
+.rsvp input,.rsvp select,.rsvp textarea{font:16px/1.4 "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:46px;width:100%}
+.rsvp textarea{min-height:96px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:8px;font:400 15px/1.2 "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer;text-align:center;padding:6px}
+.seg input:checked+span{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.seg input:focus-visible+span{outline:2px solid var(--gold)}
+.done{display:none;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 20px;margin-top:22px}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;text-align:left;font:15px/1.5 "Be Vietnam Pro",sans-serif;background:var(--bg);padding:12px;border-radius:6px;margin:14px 0 0}
+/* Cửa sổ quà mừng: ảnh trên cùng, hai thẻ QR bên dưới */
+.gift-box{position:relative;box-sizing:border-box;border:1px solid var(--line);box-shadow:0 18px 50px -20px rgba(80,55,40,.45);width:min(460px,92vw);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink)}
+dialog .gift-ph{display:block;width:100%;max-width:none;max-height:none;aspect-ratio:3/2;object-fit:cover;object-position:50% 52%;border-radius:0}
+.gift-box .x{position:absolute;top:10px;right:10px;background:rgba(20,14,10,.45)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 16px 24px}
+.bank{border:1.5px solid var(--ink);border-radius:14px;padding:14px 6px;text-align:center;min-width:0}
+.bank .who{font:500 10px/1.4 "Be Vietnam Pro",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.bank .qrbox{aspect-ratio:1;margin:8px auto 10px;max-width:130px;display:grid;place-items:center;border-radius:6px;background:#fff;border:1px dashed var(--line);color:var(--soft);font-size:14px}
+.bank .qr{box-sizing:border-box;width:100%;height:100%;padding:6%;object-fit:contain;border-radius:6px;background:#fff}
+.bank .bn{color:var(--gold);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.bank .acc{color:var(--gold);margin-top:2px;overflow-wrap:anywhere}
+.bank .cp{margin-top:8px;border:0;background:none;color:var(--red);font:500 12px/1 "Be Vietnam Pro",sans-serif;text-decoration:underline;cursor:pointer}
+.thanks{position:relative;min-height:92svh;display:grid;place-items:end center;overflow:hidden;color:var(--ink);text-align:center;background:var(--bg)}
+.thanks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.thanks::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,10,8,.8))}
+.thanks>.in{position:relative;z-index:1;box-sizing:border-box;width:calc(100% - 32px);max-width:480px;margin:0 0 36px;padding:22px 22px 26px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
+.thanks h2{color:#fff;font-size:clamp(52px,14vw,72px)}
+.thanks p{font-size:20px;font-style:italic;margin:4px 0 0}
+.thanks .sig{font:400 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.3em;margin-top:26px;opacity:.85}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);font:400 14px/1 "Be Vietnam Pro",sans-serif;padding:12px 18px;border-radius:999px;transition:.3s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#music{position:fixed;right:16px;bottom:16px;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--red);font-size:20px;z-index:40;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+#music.on{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+/* Số: chữ số "1" của Cormorant giống chữ I La Mã, nên các chỗ hiện số dùng Be Vietnam Pro */
+.hero .dt,.ev .when,.ev .dayrow,.cd b,.tl time,.bank .acc,#gCount{font-family:"Be Vietnam Pro",sans-serif}
+.hero .dt{font-size:18px;font-weight:300}
+.ev .when{margin:4px 0 12px;line-height:1.1}
+.ev .dayrow span{font-size:clamp(16px,4.6vw,20px);font-weight:300}
+.ev .dayrow span:first-child{font:italic 500 21px/1.2 "Cormorant Garamond",serif}
+.tl time{font-size:clamp(14px,4vw,17px);font-weight:300}
+.bank .acc{font-size:clamp(11px,3.3vw,14px);font-weight:400}
+@media (min-aspect-ratio:5/4){.thanks>.in{margin-bottom:6vh;max-width:560px}.thanks img{object-position:50% 42%}}
+/* Màn mở đầu: hai cánh cửa giấy shoji khung gỗ, thẻ mời ở giữa; mở ra thì thẻ mờ đi rồi hai cánh trượt sang hai bên */
+html.locked{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;text-align:center;cursor:pointer;transition:visibility 0s 1.5s}
+.intro.gone{visibility:hidden}
+.door{position:absolute;top:0;bottom:0;width:50%;box-sizing:border-box;border:solid #8b6b55;background-color:#fbf6ec;
+  background-image:radial-gradient(ellipse at 50% 45%,rgba(255,252,246,.75),transparent 70%),repeating-linear-gradient(90deg,transparent 0 calc(33.333% - 1.5px),#d6c4a8 calc(33.333% - 1.5px) 33.333%),repeating-linear-gradient(0deg,transparent 0 76px,#d6c4a8 76px 79px);
+  box-shadow:inset 0 0 40px rgba(139,107,85,.12);transition:transform 1.1s cubic-bezier(.7,0,.25,1) .3s}
+.door-l{left:0;border-width:12px 5px 12px 12px}
+.door-r{right:0;border-width:12px 12px 12px 5px}
+.intro.open .door-l{transform:translateX(-102%)}
+.intro.open .door-r{transform:translateX(102%)}
+.i-card{position:relative;z-index:1;box-sizing:border-box;width:min(330px,84vw);padding:32px 20px 28px;background:#fbf8f1;border:1px solid #cdb79a;
+  box-shadow:0 0 0 6px #fbf8f1,0 0 0 7px #cdb79a,0 24px 40px -20px rgba(80,55,40,.4);transition:opacity .4s,transform .4s}
+.intro.open .i-card{opacity:0;transform:scale(.95)}
+.i-sd{font-size:44px;color:var(--rose);line-height:1}
+.i-names{margin-top:10px;font-size:20px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.i-inv{margin-top:14px;font-size:18px;font-style:italic;color:var(--soft)}
+.i-guest{font-size:clamp(32px,9.5vw,42px);line-height:1.15;color:var(--rose);overflow-wrap:anywhere}
+.knob{display:grid;place-items:center;width:76px;height:76px;margin:22px auto 0;border:0;border-radius:50%;cursor:pointer;background:var(--rose);color:#fbf8f1;font:34px/1 serif;
+  box-shadow:0 0 0 4px #fbf8f1,0 0 0 5px var(--gold),0 8px 18px -6px rgba(120,60,50,.5);animation:knob 2s ease-in-out infinite}
+@keyframes knob{50%{box-shadow:0 0 0 4px #fbf8f1,0 0 0 5px var(--gold),0 0 0 14px rgba(176,104,92,.15),0 8px 18px -6px rgba(120,60,50,.5)}}
+.i-hint{margin-top:16px;font:400 13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.i-date{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font:300 20px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.3em}@media (min-width:700px){.door{background-image:radial-gradient(ellipse at 50% 45%,rgba(255,252,246,.75),transparent 70%),repeating-linear-gradient(90deg,transparent 0 77px,#d6c4a8 77px 80px),repeating-linear-gradient(0deg,transparent 0 77px,#d6c4a8 77px 80px)}}
+/* Chi tiết cho cửa: cành hoa anh đào, ván gỗ chân cửa (koshi-ita), tay nắm tròn (hikite) */
+.door .branch{position:absolute;width:92%;max-width:320px;fill:none;stroke:#7a5a45;stroke-width:2.6;stroke-linecap:round;pointer-events:none}
+.door-l .branch{top:3%;left:0}
+.door-r .branch{top:9%;right:0;width:78%;transform:scaleX(-1)}
+.door .branch use{stroke:none}
+.door::before{content:"";position:absolute;left:0;right:0;bottom:0;height:17%;border-top:6px solid #8b6b55;background:repeating-linear-gradient(90deg,#c6a886 0 22px,#b4946f 22px 24px)}
+.door::after{content:"";position:absolute;top:76%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle,#5e4535 38%,#8b6b55 40% 62%,#a98a6c 64%);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.door-l::after{right:12px}.door-r::after{left:12px}
+/* Thẻ mời trong suốt, chữ có quầng sáng màu giấy để nổi trên lưới cửa */
+.i-card{background:none;border:0;box-shadow:none;text-shadow:0 0 3px #fbf6ec,0 0 8px #fbf6ec,0 0 14px #fbf6ec}
+.i-date{border-top-color:transparent}
+/* Chibi cô dâu chú rể: chạy vào đứng cạnh khe cửa, khi mở thì nghiêng người kéo hai cánh cửa ra */
+.chibi{position:absolute;bottom:2.5%;width:clamp(58px,17vw,84px);z-index:1;animation:run-l 1.3s cubic-bezier(.3,.7,.4,1) .3s both}
+.chibi svg{display:block;width:100%;overflow:visible;transform-origin:50% 95%;animation:bob .26s ease-in-out .3s 5 alternate,idle 2.4s ease-in-out 1.7s infinite}
+.chibi-g{right:16px}
+.chibi-b{left:16px;animation-name:run-r}
+@keyframes run-l{from{transform:translateX(-80vw)}}
+@keyframes run-r{from{transform:translateX(80vw)}}
+@keyframes bob{to{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes idle{50%{transform:translateY(-2px)}}
+.intro.open .chibi-g svg{animation:pull-g .35s ease-out forwards}
+.intro.open .chibi-b svg{animation:pull-b .35s ease-out forwards}
+@keyframes pull-g{to{transform:rotate(-12deg)}}
+@keyframes pull-b{to{transform:rotate(12deg)}}
+/* Lời chúc: lấy từ cột "Lời chúc" trong tab Output, mỗi lời chúc một ô ngăn bằng đường kẻ mảnh */
+.wishes{padding:64px 0 56px;background:var(--paper)}
+.w-title{font:500 30px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:0}
+.w-line{width:44px;height:1px;background:var(--rose);margin:14px auto}
+.w-sub{text-align:center;font-style:italic;color:var(--soft);margin:0 0 18px}
+.w-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.w-list li{padding:18px 4px;border-bottom:1px solid var(--line)}
+.w-list b{display:block;font-size:20px;font-weight:600;color:var(--ink)}
+.w-list p{margin:4px 0 0;font-size:17px;line-height:1.6;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}
+.w-empty{text-align:center;font-style:italic;color:var(--soft)}
+.w-more{text-align:center}
