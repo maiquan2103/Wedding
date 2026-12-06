@@ -29,7 +29,7 @@ $('evList').innerHTML=C.events.map(e=>{
   const ed=e.date?new Date(e.date+'T00:00'):null;const has=ed&&!isNaN(ed);
   const time=e.time||'';
   const map=/^https:\/\//.test(e.map)?`<a class="map" href="${esc(e.map)}" target="_blank" rel="noopener">${PIN}Chỉ đường</a>`:'';
-  return `<div class="ev rv">${CORNERS}<span class="wm" aria-hidden="true">囍</span><h3>${esc(e.title)}</h3><div class="k">Được tổ chức tại</div><div class="place">${v(e.place)}</div>${e.hall?`<div class="hall">${esc(e.hall)}</div>`:''}<div class="addr">${e.addr?esc(e.addr):''}</div><div class="k">Vào lúc</div><div class="when">${time?esc(time):'--:--'}</div><div class="dayrow">${has?`<span>${WD[ed.getDay()]}</span><span>${fmt(ed)}</span>`:`<span>${T}</span>`}</div>${map}</div>`}).join('');
+  return `<div class="ev rv">${CORNERS}<span class="wm" aria-hidden="true">囍</span><h3>${esc(e.title)}</h3><div class="k">Được tổ chức tại</div><div class="place">${v(e.place)}</div>${e.hall?`<div class="hall">${esc(e.hall)}</div>`:''}<div class="addr">${e.addr?esc(e.addr):''}${e.oldAddr?`<span class="old">(${esc(e.oldAddr)})</span>`:''}</div><div class="k">Vào lúc</div><div class="when">${time?esc(time):'--:--'}</div><div class="dayrow">${has?`<span>${WD[ed.getDay()]}</span><span>${fmt(ed)}</span>`:`<span>${T}</span>`}</div>${map}</div>`}).join('');
 
 if(ok){
   const y=D.getFullYear(),m=D.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
@@ -72,6 +72,15 @@ const wide=matchMedia('(min-width:900px)');
 const go=i=>{cur=(i+GAL.length)%GAL.length;const b=items[cur];
   strip.scrollTo({left:wide.matches?b.offsetLeft-parseFloat(getComputedStyle(strip).paddingLeft):b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2,behavior:'smooth'});setCount()};
 $('gPrev').onclick=()=>go(cur-1);$('gNext').onclick=()=>go(cur+1);
+/* Vuốt quá ảnh cuối thì quay về ảnh 1, vuốt ngược ở ảnh 1 thì sang ảnh cuối (album chạy vòng tròn) */
+const atEnd=()=>strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2,atStart=()=>strip.scrollLeft<=2;
+let sx=0,sEnd=false,sStart=false;
+strip.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sEnd=atEnd();sStart=atStart()},{passive:true});
+strip.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;
+  if(sEnd&&atEnd()&&dx<-40)go(0);else if(sStart&&atStart()&&dx>40)go(GAL.length-1)},{passive:true});
+let wheelLock=0;
+strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<Math.abs(e.deltaY)||Date.now()<wheelLock)return;
+  if(e.deltaX>20&&atEnd()){wheelLock=Date.now()+800;go(0)}else if(e.deltaX<-20&&atStart()){wheelLock=Date.now()+800;go(GAL.length-1)}},{passive:true});
 /* Tự chuyển ảnh mỗi 3,5 giây khi album đang hiện trên màn hình; khách chạm vào album hoặc nút ‹ › là dừng hẳn */
 let galAuto=!matchMedia('(prefers-reduced-motion: reduce)').matches,galTimer=0;
 const galStop=()=>{galAuto=false;clearInterval(galTimer)};

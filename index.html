@@ -9,6 +9,9 @@
      og:image phải là đường dẫn đầy đủ. Trên Cloudflare, functions/_middleware.js tự đổi ảnh và tiêu đề theo tên miền
      đang mở (….pages.dev hoặc quan-maily.online) và theo tên khách; dòng dưới chỉ dùng khi function không chạy -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://maiquan-maily.pages.dev/">
+<meta property="og:site_name" content="Thiệp cưới Mai Quân & Mai Ly">
+<meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Mai Quân & Mai Ly · Thiệp cưới">
 <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng mình · Thứ hai, 28.12.2026">
 <meta property="og:image" content="https://maiquan-maily.pages.dev/img/og.jpg">
@@ -93,7 +96,7 @@
   <div class="strip" id="strip"></div>
   <div class="gnav"><button id="gPrev" aria-label="Ảnh trước">‹</button><span class="lbl" id="gCount"></span><button id="gNext" aria-label="Ảnh tiếp">›</button></div>
 </section>
-<dialog id="lb"><img id="lbImg" alt=""><button class="x" id="lbX" aria-label="Đóng">×</button><button class="lr" id="lbL" style="left:12px" aria-label="Ảnh trước">‹</button><button class="lr" id="lbR" style="right:12px" aria-label="Ảnh tiếp">›</button></dialog>
+<dialog id="lb"><img id="lbImg" alt="" tabindex="-1" autofocus><button class="x" id="lbX" aria-label="Đóng">×</button><button class="lr" id="lbL" style="left:12px" aria-label="Ảnh trước">‹</button><button class="lr" id="lbR" style="right:12px" aria-label="Ảnh tiếp">›</button></dialog>
 
 <section class="rsvp seigaiha">
   <div class="wrap">
@@ -128,7 +131,7 @@
 </section>
 
 <dialog id="gift" class="gift-dlg" aria-labelledby="giftT">
-  <div class="gift-box">
+  <div class="gift-box" tabindex="-1" autofocus>
     <img class="gift-ph" src="img/gift.jpg" alt="Mai Quân và Mai Ly vẫy tay cạnh đèn lồng">
     <h2 class="sr" id="giftT">Gửi quà mừng cưới</h2>
     <div class="cards" id="banks"></div>

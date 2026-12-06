@@ -8,7 +8,7 @@ window.WEDDING_CONFIG={
      place:'CTM Palace',hall:'Trung tâm Tiệc cưới · Tầng 2',addr:'Số 131 Nguyễn Phong Sắc, phường Nghĩa Đô, Hà Nội',
      map:'https://www.google.com/maps/search/?api=1&query=CTM+Palace+131+Nguy%E1%BB%85n+Phong+S%E1%BA%AFc+H%C3%A0+N%E1%BB%99i'},
     {title:'Lễ thành hôn',time:'15:30',date:'2026-12-28',
-     place:'Tư gia nhà trai',addr:'Xã Giao Phúc, tỉnh Ninh Bình',map:'https://maps.app.goo.gl/TTXDQPSJ5tL1Z5w29'}
+     place:'Tư gia nhà trai',addr:'Xã Giao Phúc, tỉnh Ninh Bình',oldAddr:'Xã Giao Xuân, tỉnh Nam Định cũ',map:'https://maps.app.goo.gl/TTXDQPSJ5tL1Z5w29'}
   ],
   timeline:[
     // [giờ, tên, ghi chú nhỏ, biểu tượng: arch | rings | glasses]

@@ -10,9 +10,16 @@ async function guestName(to) {
   // Link ghi thẳng tên (có dấu cách hoặc dấu tiếng Việt) thì dùng luôn
   if (/\s/.test(to) || /[^\x21-\x7e]/.test(to)) return to;
   const fallback = to.replace(/[-_]+/g, ' ');
+  const src = SHEET + '?id=' + encodeURIComponent(to);
+  // Nhớ kết quả tra 1 giờ trên Cloudflare: Apps Script lần gọi đầu có thể mất vài giây
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request('https://guest-name.cache/' + encodeURIComponent(to.toLowerCase()));
   try {
-    const r = await fetch(SHEET + '?id=' + encodeURIComponent(to), { signal: AbortSignal.timeout(2500) });
+    const hit = cache && await cache.match(key);
+    if (hit) return (await hit.json()).name || fallback;
+    const r = await fetch(src, { signal: AbortSignal.timeout(6000) });
     const d = await r.json();
+    if (cache && d.name) await cache.put(key, new Response(JSON.stringify(d), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=3600' } }));
     return d.name || fallback;
   } catch (_) {
     return fallback;
@@ -29,6 +36,9 @@ export async function onRequest(context) {
   // Ảnh xem trước luôn lấy từ chính tên miền đang mở (….pages.dev hoặc tên miền riêng)
   const rw = new HTMLRewriter().on('meta[property="og:image"]', {
     element(e) { e.setAttribute('content', url.origin + '/img/og.jpg'); }
+  }).on('meta[property="og:url"]', {
+    // Facebook/Messenger nhận diện từng link theo og:url: phải là đúng link khách mở, kể cả ?to=
+    element(e) { e.setAttribute('content', url.href); }
   });
   if (name) {
     rw.on('meta[property="og:title"]', {

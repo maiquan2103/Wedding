@@ -283,3 +283,7 @@ html.locked{overflow:hidden}
 @keyframes jog{from{transform:translateY(0) rotate(3deg)}to{transform:translateY(-6px) rotate(-2deg)}}
 .chibi-b svg{animation-name:jog-b,idle}
 @keyframes jog-b{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(2deg)}}
+/* Mở cửa sổ thì đặt con trỏ vào chính khung (không phải nút đầu tiên), để iPhone không vẽ viền quanh nút "Sao chép" */
+.gift-box:focus,#lbImg:focus{outline:none}
+/* Địa chỉ cũ trước sáp nhập, dòng nhỏ dưới địa chỉ mới */
+.ev .addr .old{display:block;font-size:15px;color:var(--soft)}
