@@ -333,10 +333,8 @@ body{font-size:19px;line-height:1.65}
 .t-in p{margin:0;font-size:clamp(14.5px,4vw,19px);line-height:1.6}
 .t-in p span{display:block}
 @media (min-width:900px){.thanks{padding:64px 0 0}.t-photo{width:min(1000px,calc(100% - 64px));margin:0 auto;aspect-ratio:16/9;border-radius:6px}}
-/* Lời chúc: tiêu đề chữ in hoa mảnh, gạch ngắn, chữ lời chúc vừa phải */
+/* Lời chúc: tiêu đề chữ viết tay như các mục khác, chữ lời chúc vừa phải */
 .wishes{padding:56px 0 48px;background:var(--paper)}
-.w-title{margin:0;text-align:center;font:500 clamp(26px,7vw,32px)/1.2 "Lora",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.w-line{width:56px;height:1px;margin:16px auto;background:var(--gold);opacity:.6}
 .w-sub{margin:0 0 22px;text-align:center;font-size:15.5px;font-style:italic;color:var(--soft)}
 .w-list li{padding:16px 6px}
 .w-list b{font-size:17px;font-weight:600;color:var(--gold)}
