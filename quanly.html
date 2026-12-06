@@ -70,11 +70,9 @@ body{padding:28px 0 70px}
       <button id="copyAll" type="button">Sao chép tất cả</button>
       <button id="delAll" type="button">Xoá tất cả</button>
     </div>
-    <p class="lead2">Mỗi khách mời có một liên kết riêng — thiệp sẽ chào đúng tên họ và tự điền tên khi khách xác nhận tham dự. Thêm tên, sao chép liên kết và gửi qua Zalo hay Messenger.</p>
-
     <div class="box">
       <div class="box-t">Danh sách khách mời</div>
-      <div class="box-h">Nhập tên rồi bấm Thêm (hoặc Enter). Dán cả danh sách (tối đa 500 tên) cũng được. Tên giữ chữ, số và dấu tiếng Việt khi lưu.</div>
+      <div class="box-h">Gõ tên rồi bấm Thêm, hoặc dán cả danh sách (tối đa 500 tên). Mỗi khách có link riêng để gửi qua Zalo, Messenger.</div>
       <div class="add">
         <input class="in" id="aName" placeholder="Nhập tên khách" enterkeyhint="send" autocomplete="off">
         <button class="btn solid sm addbtn" id="addBtn" type="button">Thêm</button>
@@ -162,16 +160,19 @@ function render(){
     :`<li class="empty">${guests.length?'Không có khách nào khớp.':'Chưa có khách nào. Nhập tên ở ô phía trên rồi nhấn Enter.'}</li>`;
 }
 
+/* Danh sách lần trước lưu trên máy: mở trang là hiện ngay, đồng thời tải bản mới từ Google Sheet (mất vài giây) */
+const saveCache=()=>store.set('ql-cache',JSON.stringify({guests,rsvps}));
+try{const c=JSON.parse(store.get('ql-cache')||'null');if(c){guests=c.guests||[];rsvps=c.rsvps||[];render()}}catch(_){}
 async function load(){
   if(!/^https:\/\/script\.google\.com\//.test(API||''))return setStatus('Chưa có link Apps Script trong config.js (rsvpSheet).',true);
-  setStatus('');
+  setStatus(guests.length?'Đang cập nhật từ Google Sheet…':'');
   try{const d=guard(await api.get({action:'list',base:base()}));guests=d.guests||[];rsvps=d.rsvps||[];
-    render()}
-  catch(e){$('count').textContent='Chưa mở được danh sách';setStatus(e.message==='Failed to fetch'?'Không kết nối được Google Sheet. Kiểm tra mạng rồi tải lại trang.':e.message,true)}
+    saveCache();render();setStatus('')}
+  catch(e){if(!guests.length)$('count').textContent='Chưa mở được danh sách';setStatus(e.message==='Failed to fetch'?'Không kết nối được Google Sheet. Kiểm tra mạng rồi tải lại trang.':e.message,true)}
 }
 
 async function save(body,okMsg){
-  try{const d=guard(await api.post(body));guests=d.guests||guests;render();toast(okMsg);return true}
+  try{const d=guard(await api.post(body));guests=d.guests||guests;saveCache();render();toast(okMsg);return true}
   catch(e){toast(e.message==='Failed to fetch'?'Không lưu được, kiểm tra mạng rồi thử lại.':e.message);return false}
 }
 const addMany=async list=>{list=list.slice(0,MAX);if(!list.length)return;

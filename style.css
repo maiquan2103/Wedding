@@ -241,9 +241,7 @@ html.locked{overflow:hidden}
 @keyframes pull-b{to{transform:rotate(12deg)}}
 /* Lời chúc: lấy từ cột "Lời chúc" trong tab Output, mỗi lời chúc một ô ngăn bằng đường kẻ mảnh */
 .wishes{padding:64px 0 56px;background:var(--paper)}
-.w-title{font:500 30px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:0}
-.w-line{width:44px;height:1px;background:var(--rose);margin:14px auto}
-.w-sub{text-align:center;font-style:italic;color:var(--soft);margin:0 0 18px}
+.w-sub{margin:6px 0 24px}
 .w-list{list-style:none;margin:0;padding:0 6px 0 0;border-top:1px solid var(--line);max-height:min(460px,62svh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 /* Danh sách dài: mờ dần ở mép dưới để báo còn lời chúc phía dưới */
 .w-list.long{border-bottom:1px solid var(--line);-webkit-mask:linear-gradient(#000 85%,transparent);mask:linear-gradient(#000 85%,transparent)}
@@ -287,3 +285,21 @@ html.locked{overflow:hidden}
 .gift-box:focus,#lbImg:focus{outline:none}
 /* Địa chỉ cũ trước sáp nhập, dòng nhỏ dưới địa chỉ mới */
 .ev .addr .old{display:block;font-size:15px;color:var(--soft)}
+.ev-note{margin:6px 0 0}
+/* PC: hai thẻ sự kiện nằm cạnh nhau thay vì xếp chồng */
+@media (min-width:900px){
+  .ev-wrap{max-width:1040px}
+  .ev-wrap>.script,.ev-wrap>.lead{max-width:560px;margin-left:auto;margin-right:auto}
+  #evList{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;margin-top:8px}
+}
+/* Chữ phụ đủ lớn cho người lớn tuổi; nút Chỉ đường đủ cao để bấm bằng ngón tay */
+.tl .what small{font-size:12.5px}
+.hero .sd{font-size:13px}
+@media (max-aspect-ratio:1/1){.hero .sd{font-size:12.5px}}
+.ev .map{min-height:44px;box-sizing:border-box;padding:0 24px;font-size:14px}
+/* Chia đều các dòng, tránh một chữ rớt lẻ xuống dòng cuối */
+.thanks p span{display:block}
+.lead,.thanks p,.ev .addr,.ev .hall,.w-sub,.i-guest{text-wrap:balance}
+/* Màn hình cửa: lớp giấy mờ sau chữ để song cửa không cắt ngang chữ */
+.i-card::before{content:"";position:absolute;z-index:-1;inset:-18px -26px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(251,247,238,.72) 55%,rgba(251,247,238,.4) 78%,rgba(251,247,238,0))}
