@@ -21,7 +21,7 @@ window.WEDDING_CONFIG={
     {who:'Chú rể · Mai Quân',bank:'Techcombank',acc:'19070181218011',holder:'MAI VAN QUAN',qr:'img/qr-quan.png'},
     {who:'Cô dâu · Mai Ly',bank:'Vietcombank',acc:'0301000410125',holder:'VU MAI LY',qr:'img/qr-ly.png'}
   ],
-  siteUrl:'https://maiquan-maily.pages.dev/', // địa chỉ thiệp trên mạng; trang quản lý tạo link mời theo địa chỉ này
+  siteUrl:'https://maiquan-maily.online/', // địa chỉ thiệp trên mạng; trang quản lý tạo link mời theo địa chỉ này
   /* Link có ?family=1 (khách nhà trai) hoặc ?family=2 (khách nhà gái) thì form xác nhận chọn sẵn các ô dưới đây.
      side: chữ trong ô "Bạn là khách mời của"; event: tên buổi trong ô "Bạn sẽ dự buổi nào" (khớp phần đầu tên). */
   sides:{

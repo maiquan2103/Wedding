@@ -71,5 +71,5 @@ Thiệp chạy trên Cloudflare Pages (`maiquan-maily.pages.dev`). File `functio
 
 - Thư mục `functions` phải nằm ở gốc repo, cùng chỗ với `index.html`. Cloudflare tự nhận khi build lại.
 - Trong cài đặt dự án Cloudflare Pages: Build command để trống, Build output directory là `/` (hoặc để trống).
-- Gắn tên miền mua ở iNET: Cloudflare Pages → dự án → **Custom domains → Set up a custom domain** → nhập `quan-maily.online` → làm theo bản ghi DNS Cloudflare đưa ra (thường là CNAME trỏ về `maiquan-maily.pages.dev`), rồi khai báo bản ghi đó trong **Quản lý DNS** ở iNET. Nếu iNET không cho CNAME ở tên miền gốc, chuyển nameserver của tên miền sang Cloudflare theo hướng dẫn của Cloudflare.
+- Gắn tên miền mua ở iNET: Cloudflare Pages → dự án → **Custom domains → Set up a custom domain** → nhập `maiquan-maily.online` → làm theo bản ghi DNS Cloudflare đưa ra (thường là CNAME trỏ về `maiquan-maily.pages.dev`), rồi khai báo bản ghi đó trong **Quản lý DNS** ở iNET. Nếu iNET không cho CNAME ở tên miền gốc, chuyển nameserver của tên miền sang Cloudflare theo hướng dẫn của Cloudflare.
 - Zalo lưu bản xem trước của từng link: link đã từng gửi có thể vẫn hiện tiêu đề cũ, thử với một link mới.
