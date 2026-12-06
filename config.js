@@ -21,6 +21,13 @@ window.WEDDING_CONFIG={
     {who:'Chú rể · Mai Quân',bank:'Techcombank',acc:'19070181218011',holder:'MAI VAN QUAN',qr:'img/qr-quan.png'},
     {who:'Cô dâu · Mai Ly',bank:'Vietcombank',acc:'0301000410125',holder:'VU MAI LY',qr:'img/qr-ly.png'}
   ],
+  siteUrl:'https://maiquan-maily.pages.dev/', // địa chỉ thiệp trên mạng; trang quản lý tạo link mời theo địa chỉ này
+  /* Link có ?family=1 (khách nhà trai) hoặc ?family=2 (khách nhà gái) thì form xác nhận chọn sẵn các ô dưới đây.
+     side: chữ trong ô "Bạn là khách mời của"; event: tên buổi trong ô "Bạn sẽ dự buổi nào" (khớp phần đầu tên). */
+  sides:{
+    '1':{side:'Khách mời chú rể', event:'Lễ thành hôn'},
+    '2':{side:'Khách mời cô dâu', event:'Tiệc cưới'}
+  },
   rsvpSheet:'https://script.google.com/macros/s/AKfycbzxZCXpN3LANsbER17SQ5EjZ5-zLv8U5dTqhiVFPuiJLkpr4oFvuFcmF_FOh6xhm3Btzg/exec',// link ứng dụng web Apps Script (…/exec) để ghi xác nhận vào Google Sheet, xem apps-script.gs
   rsvpUrl:'',   // link Google Form nếu muốn nhận phản hồi tự động
   music:'Music.mp3',  // nhạc nền, tự phát khi khách chạm mở cửa; để '' nếu không muốn có nhạc

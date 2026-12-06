@@ -54,7 +54,10 @@ $('tlList').innerHTML=C.timeline.map(([t,a,b,ic])=>`<li class="rv">${ICON[ic]?`<
 $('banks').innerHTML=C.banks.map((b,i)=>`<div class="bank"><div class="who">${esc(b.who)}</div><div class="qrbox">${b.qr?`<img class="qr" src="${esc(b.qr)}" alt="Mã QR chuyển khoản">`:'<span>Mã QR</span>'}</div><div class="bn">${b.holder?esc(b.holder):''}</div><div class="bn">${b.bank?esc(b.bank):''}</div><div class="acc">${b.acc?esc(b.acc):T}</div>${b.acc?`<button class="cp" data-acc="${i}" type="button">Sao chép</button>`:''}</div>`).join('');
 $('banks').addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(b)copy(C.banks[+b.dataset.acc].acc,'Đã sao chép số tài khoản')});
 const gift=$('gift');
-$('giftBtn').onclick=()=>{try{gift.showModal()}catch(_){gift.setAttribute('open','')}};
+/* Mở cửa sổ (xem ảnh, quà mừng) thì khoá cuộn trang phía sau, đóng thì mở lại */
+const openDlg=d=>{try{d.showModal()}catch(_){d.setAttribute('open','')}document.documentElement.classList.add('modal')};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>document.documentElement.classList.remove('modal')));
+$('giftBtn').onclick=()=>openDlg(gift);
 $('giftX').onclick=()=>gift.close();
 gift.addEventListener('click',e=>{if(e.target===gift)gift.close()});
 
@@ -65,8 +68,15 @@ let cur=0;const items=[...strip.children];
 const setCount=()=>{$('gCount').textContent=(cur+1)+' / '+GAL.length};
 /* Điện thoại: ảnh đang xem nằm giữa; PC: ảnh đang xem nằm sát lề trái nội dung */
 const wide=matchMedia('(min-width:900px)');
-const go=i=>{cur=(i+GAL.length)%GAL.length;items[cur].scrollIntoView({behavior:'smooth',inline:wide.matches?'start':'center',block:'nearest'});setCount()};
+// Cuộn ngang bằng scrollTo của riêng băng ảnh để không kéo cả trang lên xuống
+const go=i=>{cur=(i+GAL.length)%GAL.length;const b=items[cur];
+  strip.scrollTo({left:wide.matches?b.offsetLeft-parseFloat(getComputedStyle(strip).paddingLeft):b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2,behavior:'smooth'});setCount()};
 $('gPrev').onclick=()=>go(cur-1);$('gNext').onclick=()=>go(cur+1);
+/* Tự chuyển ảnh mỗi 3,5 giây khi album đang hiện trên màn hình; khách chạm vào album hoặc nút ‹ › là dừng hẳn */
+let galAuto=!matchMedia('(prefers-reduced-motion: reduce)').matches,galTimer=0;
+const galStop=()=>{galAuto=false;clearInterval(galTimer)};
+['pointerdown','touchstart','wheel'].forEach(e=>{strip.addEventListener(e,galStop,{passive:true});document.querySelector('.gnav').addEventListener(e,galStop,{passive:true})});
+new IntersectionObserver(([en])=>{clearInterval(galTimer);if(galAuto&&en.isIntersecting)galTimer=setInterval(()=>go(cur+1),3500)},{threshold:.5}).observe(strip);
 /* Bộ đếm theo vị trí cuộn: ảnh gần điểm mốc nhất là ảnh đang xem; cuộn hết cỡ thì là ảnh cuối */
 let raf=0;
 strip.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
@@ -78,7 +88,7 @@ strip.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimat
 setCount();
 const lb=$('lb');let li=0;
 const show=i=>{li=(i+GAL.length)%GAL.length;$('lbImg').src=GAL[li];$('lbImg').alt='Ảnh cưới '+(li+1)};
-strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);openDlg(lb)});
 $('lbX').onclick=()=>lb.close();$('lbL').onclick=()=>show(li-1);$('lbR').onclick=()=>show(li+1);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 document.addEventListener('keydown',e=>{if(lb.open){if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)}else if(document.activeElement&&strip.contains(document.activeElement)){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)}});
@@ -86,13 +96,21 @@ let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(li+(d<0?1:-1))});
 
 /* RSVP */
-if(ok){const dl=new Date(D);dl.setDate(dl.getDate()-7);$('rsvpLead').textContent='Hãy xác nhận sự có mặt của bạn trước ngày '+fmt(dl)+' để chúng mình chuẩn bị đón tiếp chu đáo nhất nhé.'}
 let summary='';
 const showDone=(s,sent)=>{summary=s;$('sum').textContent=s;$('rf').style.display='none';$('done').classList.add('show');
-  $('doneMsg').textContent=sent?'Chúng mình đã nhận được xác nhận của bạn. Nếu muốn, bạn có thể gửi thêm lời nhắn dưới đây qua Zalo hoặc Messenger.':'Gửi lời nhắn dưới đây cho cô dâu chú rể qua Zalo hoặc Messenger nhé.';
+  $('doneMsg').textContent=sent?'Cảm ơn bạn đã dành thời gian xác nhận tham dự.':'Chưa gửi được xác nhận, bạn sao chép lời nhắn dưới đây gửi cho cô dâu chú rể qua Zalo hoặc Messenger nhé.';
+  $('fallback').hidden=sent;
   if(/^https:\/\//.test(C.rsvpUrl)){$('formLink').href=C.rsvpUrl;$('formLink').hidden=false}};
 /* Chọn buổi tham dự: lấy từ danh sách sự kiện trong config, thêm lựa chọn "Cả hai buổi" */
 $('fEv').innerHTML=C.events.map(e=>`<option>${esc(e.title)}${e.place?' · '+esc(e.place):''}</option>`).join('')+(C.events.length>1?'<option>Cả hai buổi</option>':'');
+/* Link nhà trai (?family=1) / nhà gái (?family=2): chọn sẵn bên mời và buổi tham dự theo config.sides
+   (vẫn nhận ?ben= của các link đã gửi trước đây) */
+const qs=new URLSearchParams(location.search);
+const pre=(C.sides||{})[qs.get('family')||qs.get('ben')];
+if(pre){
+  const pick=(sel,t)=>{if(!t)return;const i=[...$(sel).options].findIndex(o=>o.textContent.trim().toLowerCase().startsWith(t.toLowerCase()));if(i>=0)$(sel).selectedIndex=i};
+  pick('fSide',pre.side);pick('fEv',pre.event);
+}
 /* Khách báo không đến được thì ẩn ô buổi tham dự và số người */
 const syncNum=()=>{const no=!document.querySelector('input[name=go]:checked').value.startsWith('Chắc');$('numRow').hidden=no;$('evRow').hidden=no};
 document.querySelectorAll('input[name=go]').forEach(r=>r.addEventListener('change',syncNum));syncNum();
@@ -116,43 +134,77 @@ $('again').onclick=()=>{$('done').classList.remove('show');$('rf').style.display
 
 /* Music */
 if(C.music){const a=new Audio(C.music);a.loop=true;const m=$('music');m.hidden=false;
-  m.onclick=()=>{if(a.paused){a.play().then(()=>m.classList.add('on')).catch(()=>{})}else{a.pause();m.classList.remove('on')}}}
+  m.onclick=()=>{if(a.paused){a.play().then(()=>{m.classList.add('on');m.setAttribute('aria-pressed','true')}).catch(()=>{})}else{a.pause();m.classList.remove('on');m.setAttribute('aria-pressed','false')}}}
 
 /* Màn cửa shoji mở đầu: tên khách lấy từ link ?to=..., chạm để mở (cũng là lúc nhạc được phép phát) */
 const intro=$('intro');
 const guest=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,80);
-/* Có mã trên link thì tra họ tên trong Google Sheet (cột "Tên trên link" → "Họ tên");
-   không tìm thấy hoặc mạng chậm quá 4 giây thì hiện mã trên link, đổi dấu gạch thành dấu cách */
-const setGuest=n=>{$('guest').textContent=n;$('guest').style.opacity=1;if(!$('fName').value)$('fName').value=n};
-if(guest){
-  $('guest').style.opacity=0;$('guest').style.transition='opacity .4s';
-  const fallback=guest.replace(/[-_]+/g,' ');
-  let done=false;const finish=n=>{if(!done){done=true;setGuest(n||fallback)}};
-  setTimeout(()=>finish(''),4000);
-  if(/^https:\/\/script\.google\.com\//.test(C.rsvpSheet||''))
-    fetch(C.rsvpSheet+'?id='+encodeURIComponent(guest)).then(r=>r.json()).then(d=>finish(d.name)).catch(()=>finish(''));
-  else finish('');
+/* Tên khách hiện ngay khi mở thiệp:
+   - Link ghi thẳng tên (có dấu cách hoặc dấu tiếng Việt) thì hiện đúng tên đó, không cần tra.
+   - Link là mã (ví dụ Mai-Duc) thì hiện tạm mã (đổi gạch thành dấu cách, hoặc tên đã nhớ từ lần trước),
+     rồi tra họ tên trong Google Sheet và thay vào nếu khác. */
+const fillName=n=>{if(!$('fName').value||$('fName').value===$('guest').textContent)$('fName').value=n};
+const setGuest=n=>{fillName(n);$('guest').textContent=n};
+const swapGuest=n=>{if(n===$('guest').textContent)return;const g=$('guest');g.style.transition='opacity .25s';g.style.opacity=0;
+  setTimeout(()=>{setGuest(n);g.style.opacity=1},250)};
+const srvName=$('guest').dataset.name; // họ tên máy chủ Cloudflare đã tra sẵn từ sheet (functions/_middleware.js)
+if(guest&&srvName)setGuest(srvName);
+else if(guest){
+  const isCode=!/\s/.test(guest)&&/^[\x21-\x7e]+$/.test(guest);
+  const key='qly-name-'+guest.toLowerCase();
+  let cached='';try{cached=localStorage.getItem(key)||''}catch(_){}
+  setGuest(isCode?(cached||guest.replace(/[-_]+/g,' ')):guest);
+  if(isCode&&/^https:\/\/script\.google\.com\//.test(C.rsvpSheet||''))
+    fetch(C.rsvpSheet+'?id='+encodeURIComponent(guest)).then(r=>r.json()).then(d=>{
+      if(d.name){swapGuest(d.name);try{localStorage.setItem(key,d.name)}catch(_){}}}).catch(()=>{});
 }
 $('introDate').textContent=ok?fmt(D):'';
 document.documentElement.classList.add('locked');
 const openInvite=()=>{if(intro.classList.contains('open'))return;intro.classList.add('open');
   if(C.music&&!$('music').classList.contains('on'))$('music').click();
   setTimeout(()=>{intro.classList.add('gone');document.documentElement.classList.remove('locked')},1000);
-  setTimeout(()=>{intro.hidden=true},1600)};
+  setTimeout(()=>{intro.hidden=true},1600);
+  setTimeout(autoScroll,2600)};
+
+/* Tự cuộn chậm sau khi mở thiệp; khách chạm, lăn chuột, kéo hay bấm phím lần đầu là dừng hẳn để tự cuộn tay */
+function autoScroll(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const SPEED=42; // px mỗi giây
+  const evs=['wheel','touchstart','pointerdown','keydown'];
+  let y=scrollY,last=0,raf=0;
+  const stop=()=>{cancelAnimationFrame(raf);evs.forEach(e=>removeEventListener(e,stop,true))};
+  evs.forEach(e=>addEventListener(e,stop,{capture:true,passive:true}));
+  const step=t=>{
+    if(last){y+=SPEED*(t-last)/1000;window.scrollTo({top:y,behavior:'instant'})}
+    last=t;
+    if(y>=document.documentElement.scrollHeight-innerHeight-1)return stop();
+    raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
 intro.addEventListener('click',openInvite);
 
-/* Lời chúc từ Google Sheet: hiện 6 lời đầu, bấm "Xem thêm" để mở thêm */
-let wishes=[],wishShown=6;
+/* Lời chúc từ Google Sheet: hiện hết trong khung, danh sách dài thì cuộn bên trong khung */
+let wishes=[];
 const renderWishes=()=>{
-  $('wishList').innerHTML=wishes.length?wishes.slice(0,wishShown).map(w=>`<li><b>${esc(w.name)}</b><p>${esc(w.msg)}</p></li>`).join('')
+  const L=$('wishList');
+  L.innerHTML=wishes.length?wishes.map(w=>`<li><b>${esc(w.name)}</b><p>${esc(w.msg)}</p></li>`).join('')
     :`<li class="w-empty">Chưa có lời chúc nào. Hãy là người đầu tiên gửi lời chúc ở phần Xác nhận tham dự nhé.</li>`;
-  $('wishMore').hidden=wishes.length<=wishShown};
-$('wishMore').onclick=()=>{wishShown+=6;renderWishes()};
+  L.scrollTop=0;L.classList.toggle('long',L.scrollHeight>L.clientHeight+2)};
 if(/^https:\/\/script\.google\.com\//.test(C.rsvpSheet||''))
   fetch(C.rsvpSheet+'?action=wishes').then(r=>r.json()).then(d=>{wishes=d.wishes||[];renderWishes()}).catch(()=>renderWishes());
 else renderWishes();
 /* Khách vừa gửi lời chúc thì hiện ngay ở đầu danh sách */
 const addWish=(name,msg)=>{if(msg){wishes.unshift({name,msg});renderWishes()}};
+
+/* Hoa anh đào rơi: mỗi cánh có vị trí, cỡ, tốc độ và độ đung đưa ngẫu nhiên; trễ âm để vừa mở đã có hoa giữa màn hình */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const sk=document.createElement('div');sk.className='sakura';sk.setAttribute('aria-hidden','true');
+  const n=innerWidth<600?12:22,rnd=(a,b)=>a+Math.random()*(b-a);
+  for(let i=0;i<n;i++){const p=document.createElement('i'),d=rnd(9,17);
+    p.style.cssText=`--x:${rnd(-5,100)}%;--s:${rnd(9,16)}px;--o:${rnd(.55,.9).toFixed(2)};--d:${d}s;--delay:${-rnd(0,d)}s;--sw:${rnd(-70,70)}px`;
+    sk.append(p)}
+  document.body.append(sk);
+}
 
 /* Reveal on scroll */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});

@@ -61,17 +61,10 @@ body{padding:28px 0 70px}
 <body>
 <div class="wrap">
 
-  <section class="card" id="connect">
-    <div class="f" style="gap:12px">
-      <label class="f">Địa chỉ thiệp<input class="in" id="base" placeholder="https://ten-mien-cua-ban/"></label>
-    </div>
-    <div style="margin-top:12px"><button class="btn solid sm" id="load" type="button">Mở danh sách</button></div>
-    <p class="status" id="status" role="status"></p>
-  </section>
-
-  <section class="card" id="guestCard" hidden>
+  <section class="card" id="guestCard">
     <h1 class="title">Khách mời</h1>
-    <div class="count"><span id="count">0 khách mời</span> · <a href="#" id="showConnect" style="color:var(--soft)">Kết nối</a></div>
+    <div class="count" id="count">Đang mở danh sách…</div>
+    <p class="status" id="status" role="status" hidden></p>
     <div class="bar">
       <button id="export" type="button">Tải Excel</button>
       <button id="copyAll" type="button">Sao chép tất cả</button>
@@ -116,20 +109,21 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)};
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m);return true}catch(_){toast('Không sao chép được');return false}};
-const setStatus=(m,err)=>{$('status').textContent=m;$('status').classList.toggle('err',!!err)};
+const setStatus=(m,err)=>{$('status').textContent=m;$('status').hidden=!m;$('status').classList.toggle('err',!!err)};
 const store={get:k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
 
-// Mặc định là trang thiệp cùng thư mục; mở bằng file trên máy (file://) thì phải trỏ thẳng tới index.html
-const defBase=new URL(location.protocol==='file:'?'index.html':'./',location.href).href;
-$('base').value=store.get('ql-base')||defBase;
+// Link mời luôn tạo theo địa chỉ thiệp trên mạng (siteUrl trong config.js), dù mở trang này ở đâu
+const SITE=C.siteUrl||new URL(location.protocol==='file:'?'index.html':'./',location.href).href;
 
 let guests=[],rsvps=[],open='';
 // "Đã gửi" đánh dấu khi bạn sao chép link hoặc lời mời của khách (lưu trên máy này)
 let sent=new Set(JSON.parse(store.get('ql-sent')||'[]'));
 const markSent=codes=>{codes.forEach(c=>sent.add(c));store.set('ql-sent',JSON.stringify([...sent]))};
 
-const base=()=>{let b=$('base').value.trim()||defBase;return b.endsWith('/')||/\.html?$/.test(b)?b:b+'/'};
-const link=g=>base()+'?to='+encodeURIComponent(g.code);
+const base=()=>SITE.endsWith('/')||/\.html?$/.test(SITE)?SITE:SITE+'/';
+// Khách nhà trai thêm &family=1, nhà gái &family=2 để form xác nhận chọn sẵn đúng bên (Cả hai thì không thêm)
+const FAMILY={'Nhà trai':1,'Nhà gái':2};
+const link=g=>base()+'?to='+encodeURIComponent(g.code)+(FAMILY[g.side]?'&family='+FAMILY[g.side]:'');
 const D=C.date?new Date(C.date):null;
 const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
 const p2=n=>String(n).padStart(2,'0');
@@ -170,14 +164,11 @@ function render(){
 
 async function load(){
   if(!/^https:\/\/script\.google\.com\//.test(API||''))return setStatus('Chưa có link Apps Script trong config.js (rsvpSheet).',true);
-  store.set('ql-base',$('base').value.trim());
-  setStatus('Đang mở danh sách…');
+  setStatus('');
   try{const d=guard(await api.get({action:'list',base:base()}));guests=d.guests||[];rsvps=d.rsvps||[];
-    $('guestCard').hidden=false;$('connect').hidden=true;render();setStatus('Đã kết nối Google Sheet.')}
-  catch(e){setStatus(e.message==='Failed to fetch'?'Không kết nối được Apps Script. Kiểm tra lại bản triển khai mới nhất.':e.message,true)}
+    render()}
+  catch(e){$('count').textContent='Chưa mở được danh sách';setStatus(e.message==='Failed to fetch'?'Không kết nối được Google Sheet. Kiểm tra mạng rồi tải lại trang.':e.message,true)}
 }
-$('load').onclick=load;
-$('showConnect').onclick=e=>{e.preventDefault();$('connect').hidden=!$('connect').hidden};
 
 async function save(body,okMsg){
   try{const d=guard(await api.post(body));guests=d.guests||guests;render();toast(okMsg);return true}
@@ -230,7 +221,7 @@ $('copyAll').onclick=async()=>{if(!guests.length)return toast('Danh sách đang 
 $('delAll').onclick=()=>{if(!guests.length)return;
   if(confirm('Xoá toàn bộ '+guests.length+' khách mời? Link đã gửi sẽ không còn hiện tên khách. Không thể hoàn tác.'))
     save({action:'delete',codes:guests.map(g=>g.code)},'Đã xoá toàn bộ danh sách')};
-$('q').oninput=render;$('filter').onchange=render;$('base').onchange=()=>{store.set('ql-base',$('base').value.trim());render()};
+$('q').oninput=render;$('filter').onchange=render;
 
 /* Nút trên từng khách */
 $('list').addEventListener('click',async e=>{

@@ -64,3 +64,12 @@ Lưu ý: trang `quanly.html` không có mật khẩu. Ai biết địa chỉ tra
 
 Tab `Output` ghi theo **tên cột ở hàng 1**, đặt cột theo thứ tự nào cũng được: `Họ tên`, `Có tham dự không`, `Buổi tham dự`, `Số lượng tham dự`, `Khách mời của`, `Lời chúc`, `Tên trên link`. Cột `Thời gian gửi` được tự thêm. Khách bấm "Sửa lại" rồi gửi lần nữa sẽ có thêm dòng mới, trang quản lý lấy dòng mới nhất.
 Sau khi cài xong, nên đổi quyền chia sẻ sheet về "Bị hạn chế": thiệp và trang quản lý vẫn chạy vì Apps Script chạy bằng tài khoản của bạn.
+
+## Cloudflare Pages, tên miền riêng và tiêu đề xem trước theo tên khách
+
+Thiệp chạy trên Cloudflare Pages (`maiquan-maily.pages.dev`). File `functions/_middleware.js` chạy trên máy chủ Cloudflare và đổi tiêu đề xem trước khi gửi link qua Zalo/Messenger thành "Thiệp mời gửi tới <tên khách>" theo `?to=` trên link. Link dạng mã (ví dụ `?to=Mai-Duc`) được tra họ tên có dấu trong Google Sheet.
+
+- Thư mục `functions` phải nằm ở gốc repo, cùng chỗ với `index.html`. Cloudflare tự nhận khi build lại.
+- Trong cài đặt dự án Cloudflare Pages: Build command để trống, Build output directory là `/` (hoặc để trống).
+- Gắn tên miền mua ở iNET: Cloudflare Pages → dự án → **Custom domains → Set up a custom domain** → nhập `quan-maily.online` → làm theo bản ghi DNS Cloudflare đưa ra (thường là CNAME trỏ về `maiquan-maily.pages.dev`), rồi khai báo bản ghi đó trong **Quản lý DNS** ở iNET. Nếu iNET không cho CNAME ở tên miền gốc, chuyển nameserver của tên miền sang Cloudflare theo hướng dẫn của Cloudflare.
+- Zalo lưu bản xem trước của từng link: link đã từng gửi có thể vẫn hiện tiêu đề cũ, thử với một link mới.

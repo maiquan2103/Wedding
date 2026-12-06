@@ -6,11 +6,12 @@
 <title>Mai Quân &amp; Mai Ly</title>
 <meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của Mai Quân & Mai Ly · Thứ hai, 28.12.2026">
 <!-- Ảnh và mô tả khi gửi link qua Zalo, Messenger, Facebook.
-     og:image phải là đường dẫn đầy đủ; đang trỏ tới GitHub Pages, đổi tên miền thì sửa lại dòng này -->
+     og:image phải là đường dẫn đầy đủ. Trên Cloudflare, functions/_middleware.js tự đổi ảnh và tiêu đề theo tên miền
+     đang mở (….pages.dev hoặc quan-maily.online) và theo tên khách; dòng dưới chỉ dùng khi function không chạy -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mai Quân & Mai Ly · Thiệp cưới">
 <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng mình · Thứ hai, 28.12.2026">
-<meta property="og:image" content="https://maiquan2103.github.io/Wedding/img/og.jpg">
+<meta property="og:image" content="https://maiquan-maily.pages.dev/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -97,9 +98,9 @@
 <section class="rsvp seigaiha">
   <div class="wrap">
     <h2 class="script rv">Xác nhận tham dự</h2>
-    <p class="lead rv" style="margin:6px 0 0" id="rsvpLead">Hãy cho chúng mình biết bạn có đến được không nhé, để cô dâu chú rể chuẩn bị đón tiếp chu đáo nhất.</p>
+    <p class="lead rv" style="margin:6px 0 0" id="rsvpLead">Hãy xác nhận sự có mặt của bạn để chúng mình chuẩn bị đón tiếp chu đáo nhất nhé.</p>
     <form id="rf" autocomplete="on" novalidate>
-      <label>Tên của bạn<input id="fName" name="name" required placeholder="Nhập họ và tên"></label>
+      <label><span>Tên của bạn <span class="req" aria-hidden="true">*</span></span><input id="fName" name="name" required placeholder="Nhập họ và tên"></label>
       <div class="seg" role="radiogroup" aria-label="Bạn sẽ đến chứ?">
         <label><input type="radio" name="go" value="Chắc chắn sẽ đến" checked><span>Mình sẽ đến</span></label>
         <label><input type="radio" name="go" value="Rất tiếc không đến được"><span>Tiếc quá, mình bận</span></label>
@@ -113,11 +114,14 @@
     </form>
     <div class="done" id="done" aria-live="polite">
       <div class="script" style="font-size:42px;color:var(--red)">Cảm ơn bạn!</div>
-      <p style="margin:6px 0 0" id="doneMsg">Gửi lời nhắn dưới đây cho cô dâu chú rể qua Zalo hoặc Messenger nhé.</p>
-      <pre id="sum"></pre>
-      <button class="btn" id="copySum" type="button">Sao chép lời nhắn</button>
-      <a class="btn solid" id="formLink" href="#" target="_blank" rel="noopener" hidden>Gửi qua biểu mẫu</a>
-      <div><button class="btn" id="again" type="button" style="border-color:var(--line);color:var(--soft)">Sửa lại</button></div>
+      <p style="margin:6px 0 0" id="doneMsg">Cảm ơn bạn đã dành thời gian xác nhận tham dự.</p>
+      <!-- Chỉ hiện khi gửi lên sheet không được: cho khách sao chép lời nhắn gửi qua Zalo -->
+      <div id="fallback" hidden>
+        <pre id="sum"></pre>
+        <button class="btn" id="copySum" type="button">Sao chép lời nhắn</button>
+        <a class="btn solid" id="formLink" href="#" target="_blank" rel="noopener" hidden>Gửi qua biểu mẫu</a>
+      </div>
+      <button class="again" id="again" type="button">Sửa lại xác nhận</button>
     </div>
     <button class="btn" id="giftBtn" type="button" style="width:100%">Gửi quà mừng cưới</button>
   </div>
@@ -137,9 +141,7 @@
     <h2 class="w-title rv" id="wishT">Lời chúc</h2>
     <div class="w-line"></div>
     <p class="w-sub rv">Những lời yêu thương gửi đến Mai Quân và Mai Ly</p>
-    <ul class="w-list" id="wishList"><li class="w-empty">Đang tải lời chúc…</li></ul>
-    <div class="w-more"><button class="btn" id="wishMore" type="button" hidden>Xem thêm lời chúc</button></div>
-  </div>
+    <ul class="w-list" id="wishList"><li class="w-empty">Đang tải lời chúc…</li></ul>  </div>
 </section>
 
 <footer class="thanks">
