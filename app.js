@@ -69,7 +69,13 @@ const setCount=()=>{$('gCount').textContent=(cur+1)+' / '+GAL.length};
 /* Điện thoại: ảnh đang xem nằm giữa; PC: ảnh đang xem nằm sát lề trái nội dung */
 const wide=matchMedia('(min-width:900px)');
 // Cuộn ngang bằng scrollTo của riêng băng ảnh để không kéo cả trang lên xuống
+/* Khi bấm ‹ › hoặc tự chuyển: số hiện ngay ảnh đích, bỏ qua các vị trí trung gian lúc đang trượt để số không nháy */
+let progScroll=false,progT=0;
+const endProg=()=>{progScroll=false;clearTimeout(progT)};
+strip.addEventListener('scrollend',endProg);
+['touchstart','pointerdown','wheel'].forEach(e=>strip.addEventListener(e,endProg,{passive:true}));
 const go=i=>{cur=(i+GAL.length)%GAL.length;const b=items[cur];
+  progScroll=true;clearTimeout(progT);progT=setTimeout(endProg,1200);
   strip.scrollTo({left:wide.matches?b.offsetLeft-parseFloat(getComputedStyle(strip).paddingLeft):b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2,behavior:'smooth'});setCount()};
 $('gPrev').onclick=()=>go(cur-1);$('gNext').onclick=()=>go(cur+1);
 /* Vuốt quá ảnh cuối thì quay về ảnh 1, vuốt ngược ở ảnh 1 thì sang ảnh cuối (album chạy vòng tròn) */
@@ -88,12 +94,12 @@ const galStop=()=>{galAuto=false;clearInterval(galTimer)};
 new IntersectionObserver(([en])=>{clearInterval(galTimer);if(galAuto&&en.isIntersecting)galTimer=setInterval(()=>go(cur+1),3500)},{threshold:.5}).observe(strip);
 /* Bộ đếm theo vị trí cuộn: ảnh gần điểm mốc nhất là ảnh đang xem; cuộn hết cỡ thì là ảnh cuối */
 let raf=0;
-strip.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+strip.addEventListener('scroll',()=>{if(progScroll)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
   const sr=strip.getBoundingClientRect(),ref=wide.matches?sr.left+parseFloat(getComputedStyle(strip).paddingLeft):sr.left+sr.width/2;
   let best=0,d=Infinity;
   items.forEach((b,i)=>{const r=b.getBoundingClientRect(),x=wide.matches?r.left:r.left+r.width/2;if(Math.abs(x-ref)<d){d=Math.abs(x-ref);best=i}});
   if(strip.scrollLeft>0&&strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2)best=items.length-1;
-  cur=best;setCount()})},{passive:true});
+  if(best!==cur){cur=best;setCount()}})},{passive:true});
 setCount();
 const lb=$('lb');let li=0;
 const show=i=>{li=(i+GAL.length)%GAL.length;$('lbImg').src=GAL[li];$('lbImg').alt='Ảnh cưới '+(li+1)};

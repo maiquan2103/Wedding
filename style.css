@@ -1,13 +1,13 @@
 /* VOICE: tender, formal, unhurried — a wedding letter, not a web app.
    IDEA: a washi-paper invitation from the couple's Asakusa kimono shoot: ivory paper, sumi ink, one vermilion seal.
    PICTURE: their own photographs, full-bleed, with a red 囍 hanko stamped on the paper.
-   COLOUR and TYPE: ivory washi / sumi ink / temple vermilion / muted gold; Great Vibes for names, Cormorant for text, Be Vietnam Pro for small labels.
+   COLOUR and TYPE: ivory washi / sumi ink / temple vermilion / muted gold; Great Vibes for names, Lora for text (large x-height, easy for older guests), Be Vietnam Pro for small labels.
    LAYOUT: one narrow column (max 560px) like a folded card, full-bleed photo bands between paper sections. */
-:root{color-scheme:light;--blush:#f6dfd9;--rose:#b0685c;--bg:light-dark(#f6f1e7,#15120f);--paper:light-dark(#fbf8f1,#1d1915);--ink:light-dark(#231d18,#efe7da);--soft:light-dark(#6d5f52,#b9ab98);--red:light-dark(#b0685c,#b0685c);--gold:light-dark(#9c7d52,#c9a875);--line:light-dark(#e2d8c7,#3a322a)}
+:root{color-scheme:light;--blush:#f6dfd9;--rose:#b0685c;--bg:light-dark(#f6f1e7,#15120f);--paper:light-dark(#fbf8f1,#1d1915);--ink:light-dark(#231d18,#efe7da);--soft:light-dark(#5a4c40,#b9ab98);--red:light-dark(#b0685c,#b0685c);--gold:light-dark(#9c7d52,#c9a875);--line:light-dark(#e2d8c7,#3a322a)}
 /* Thiệp cưới luôn dùng tông sáng ấm, kể cả khi máy đang để giao diện tối */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Lora",Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip}
 img{display:block;max-width:100%}
 .wrap{max-width:560px;margin:0 auto;padding:0 22px}
 .script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1}
@@ -65,8 +65,8 @@ h2{font-size:clamp(34px,8vw,46px);margin:0 0 6px;text-align:center;color:var(--i
 .ev .cn{position:absolute;width:26px;height:26px;fill:none;stroke:var(--rose);stroke-width:1.4;z-index:1}
 .ev .c-tl{top:12px;left:12px}.ev .c-tr{top:12px;right:12px;transform:scaleX(-1)}
 .ev .c-bl{bottom:12px;left:12px;transform:scaleY(-1)}.ev .c-br{bottom:12px;right:12px;transform:scale(-1)}
-.ev h3{display:inline-block;margin:0 0 18px;padding:5px 22px 6px;border-radius:999px;background:var(--blush);color:var(--rose);font:italic 600 19px/1.3 "Cormorant Garamond",serif;letter-spacing:.02em}
-.ev .k{font:italic 400 17px/1.4 "Cormorant Garamond",serif;color:var(--soft)}
+.ev h3{display:inline-block;margin:0 0 18px;padding:5px 22px 6px;border-radius:999px;background:var(--blush);color:var(--rose);font:italic 600 19px/1.3 "Lora",serif;letter-spacing:.02em}
+.ev .k{font:italic 400 17px/1.4 "Lora",serif;color:var(--soft)}
 .ev .place{font-size:clamp(28px,8vw,36px);font-weight:600;line-height:1.2;color:var(--ink);margin:8px 0 4px}
 .ev .hall{font-size:17px;color:var(--soft)}
 .ev .addr{font-size:18px;font-style:italic;line-height:1.45;color:var(--ink);margin:4px auto 22px;max-width:300px}
@@ -168,13 +168,7 @@ dialog .gift-ph{display:block;width:100%;max-width:none;max-height:none;aspect-r
 .bank .bn{color:var(--gold);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .bank .acc{color:var(--gold);margin-top:2px;overflow-wrap:anywhere}
 .bank .cp{margin-top:8px;border:0;background:none;color:var(--red);font:500 12px/1 "Be Vietnam Pro",sans-serif;text-decoration:underline;cursor:pointer}
-.thanks{position:relative;min-height:92svh;display:grid;place-items:end center;overflow:hidden;color:var(--ink);text-align:center;background:var(--bg)}
-.thanks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.thanks::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,10,8,.8))}
-.thanks>.in{position:relative;z-index:1;box-sizing:border-box;width:calc(100% - 32px);max-width:480px;margin:0 0 36px;padding:22px 22px 26px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.45)}
-.thanks h2{color:#fff;font-size:clamp(52px,14vw,72px)}
-.thanks p{font-size:20px;font-style:italic;margin:4px 0 0}
-.thanks .sig{font:400 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.3em;margin-top:26px;opacity:.85}
+/* Thank you: ảnh ngang (ảnh dọc cắt khung quanh hai khuôn mặt), chữ Thank you nằm trên mép dưới ảnh, lời cảm ơn trên nền kem */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);font:400 14px/1 "Be Vietnam Pro",sans-serif;padding:12px 18px;border-radius:999px;transition:.3s;z-index:50;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #music{position:fixed;right:16px;bottom:16px;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--red);font-size:20px;z-index:40;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15)}
@@ -188,10 +182,9 @@ dialog .gift-ph{display:block;width:100%;max-width:none;max-height:none;aspect-r
 .hero .dt{font-size:18px;font-weight:300}
 .ev .when{margin:4px 0 12px;line-height:1.1}
 .ev .dayrow span{font-size:clamp(16px,4.6vw,20px);font-weight:300}
-.ev .dayrow span:first-child{font:italic 500 21px/1.2 "Cormorant Garamond",serif}
+.ev .dayrow span:first-child{font:italic 500 21px/1.2 "Lora",serif}
 .tl time{font-size:clamp(14px,4vw,17px);font-weight:300}
 .bank .acc{font-size:clamp(11px,3.3vw,14px);font-weight:400}
-@media (min-aspect-ratio:5/4){.thanks>.in{margin-bottom:6vh;max-width:560px}.thanks img{object-position:50% 42%}}
 /* Màn mở đầu: hai cánh cửa giấy shoji khung gỗ, thẻ mời ở giữa; mở ra thì thẻ mờ đi rồi hai cánh trượt sang hai bên */
 html.locked{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;text-align:center;cursor:pointer;transition:visibility 0s 1.5s}
@@ -274,7 +267,7 @@ html.locked{overflow:hidden}
 /* Màn cửa: thẻ mời nhích lên trên một chút để ngày cưới không chạm tay nắm cửa trên mọi cỡ màn hình */
 .i-card{margin-bottom:9svh}
 /* Tên khách dùng chữ có chân nghiêng, dễ đọc hơn chữ viết tay */
-.i-guest.script{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(28px,8vw,36px);line-height:1.25;margin-top:2px}
+.i-guest.script{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:clamp(28px,8vw,36px);line-height:1.25;margin-top:2px}
 /* Hai chibi chạy bộ từ hai mép màn hình vào khe cửa: vừa tiến vừa nhún, người hơi đổ về phía trước */
 @keyframes run-l{from{transform:translateX(-75vw)}}
 @keyframes run-r{from{transform:translateX(75vw)}}
@@ -298,8 +291,76 @@ html.locked{overflow:hidden}
 @media (max-aspect-ratio:1/1){.hero .sd{font-size:12.5px}}
 .ev .map{min-height:44px;box-sizing:border-box;padding:0 24px;font-size:14px}
 /* Chia đều các dòng, tránh một chữ rớt lẻ xuống dòng cuối */
-.thanks p span{display:block}
-.lead,.thanks p,.ev .addr,.ev .hall,.w-sub,.i-guest{text-wrap:balance}
+.lead,.ev .addr,.ev .hall,.w-sub,.i-guest{text-wrap:balance}
 /* Màn hình cửa: lớp giấy mờ sau chữ để song cửa không cắt ngang chữ */
 .i-card::before{content:"";position:absolute;z-index:-1;inset:-18px -26px;pointer-events:none;
   background:radial-gradient(closest-side,rgba(251,247,238,.72) 55%,rgba(251,247,238,.4) 78%,rgba(251,247,238,0))}
+/* Chữ to, rõ cho người lớn tuổi: Lora thay Cormorant, nhãn nhỏ tăng cỡ, chữ phụ đậm hơn */
+body{font-size:19px;line-height:1.65}
+.lead{font-size:19px}
+.lbl,.rsvp label,.i-hint,.done .again{font-size:14.5px}
+.fam h3,.ev .map{font-size:14.5px}
+.pair .role,.grid7 .wd,.cd span,.bank .cp{font-size:13.5px}
+.tl .what small{font-size:13px}
+.rsvp input,.rsvp select,.rsvp textarea{font-size:17px}
+.ev .k{font-size:17px}
+/* Tên bố mẹ: hai cột cạnh nhau như cũ; cỡ chữ co theo màn hình để tên dài không bị cắt */
+.fam{margin-left:-16px;margin-right:-16px;gap:4px}
+.fam p{font-size:clamp(13px,3.75vw,18px)}
+.i-guest.script{font-size:clamp(26px,7.4vw,34px)}
+.tl .what{font-size:clamp(14px,4vw,20px)}
+@media (max-width:380px){.tl ol{margin-left:-16px;margin-right:-16px}.tl .what small{font-size:12px}}
+/* Thẻ Wedding day: chữ rõ nhưng vẫn thanh, nét thường, màu mực; 囍 chìm mờ để không lẫn vào chữ */
+.ev .wm{opacity:.3}
+.ev .k{font-size:16px}
+.ev .hall{font-size:18px;color:var(--ink)}
+.ev .addr{font-size:18.5px;font-style:normal;line-height:1.5;max-width:320px}
+.ev .addr .old{font-size:16px;font-style:italic}
+.ev .when{font-size:24px;font-weight:400;letter-spacing:.06em}
+.ev .dayrow span{font-size:clamp(17px,4.8vw,20px);font-weight:400;color:var(--ink)}
+/* Album: vuốt nhanh cũng chỉ sang đúng 1 ảnh; bộ đếm chữ số đều nhau để không giật khi đổi số */
+.strip button{scroll-snap-stop:always}
+#gCount{display:inline-block;min-width:5.2em;text-align:center;font-variant-numeric:tabular-nums}
+/* Lời dẫn dưới "Wedding day" và "Xác nhận tham dự": gọn trong 2 dòng trên điện thoại */
+@media (max-width:600px){.ev-note,#rsvpLead{font-size:clamp(15px,4.35vw,19px);margin-left:-10px;margin-right:-10px}}
+/* Thank you: ảnh ngang phủ lớp tối nhẹ, chữ trắng nằm giữa ảnh */
+.thanks{background:var(--bg)}
+.t-photo{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden}
+.t-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.t-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,8,.35),rgba(15,10,8,.55));pointer-events:none}
+.t-in{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 18px;text-align:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.35)}
+.t-in h2{margin:0 0 10px;color:#fff;font-size:clamp(50px,14vw,84px)}
+.t-in p{margin:0;font-size:clamp(14.5px,4vw,19px);line-height:1.6}
+.t-in p span{display:block}
+@media (min-width:900px){.thanks{padding:64px 0 0}.t-photo{width:min(1000px,calc(100% - 64px));margin:0 auto;aspect-ratio:16/9;border-radius:6px}}
+/* Lời chúc: tiêu đề chữ in hoa mảnh, gạch ngắn, chữ lời chúc vừa phải */
+.wishes{padding:56px 0 48px;background:var(--paper)}
+.w-title{margin:0;text-align:center;font:500 clamp(26px,7vw,32px)/1.2 "Lora",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.w-line{width:56px;height:1px;margin:16px auto;background:var(--gold);opacity:.6}
+.w-sub{margin:0 0 22px;text-align:center;font-size:15.5px;font-style:italic;color:var(--soft)}
+.w-list li{padding:16px 6px}
+.w-list b{font-size:17px;font-weight:600;color:var(--gold)}
+.w-list p{margin-top:4px;font-size:15.5px;line-height:1.65}
+/* Thank you: chữ "Thank you!" ở mép trên, lời cảm ơn ở mép dưới, để trống khoảng giữa cho khuôn mặt */
+.t-in{justify-content:space-between;padding:12px 16px 16px}
+.t-in h2{margin:0}
+.t-photo::after{background:linear-gradient(180deg,rgba(15,10,8,.55),rgba(15,10,8,.12) 38%,rgba(15,10,8,.12) 62%,rgba(15,10,8,.6))}
+@media (min-width:900px){.t-in{padding:22px 24px 28px}}
+.t-photo img{object-position:50% 30%}
+.t-in p{font-size:clamp(13.5px,3.75vw,19px)}
+.t-in{padding-left:10px;padding-right:10px}
+/* Dòng phụ dưới "Lời chúc" luôn nằm trên 1 dòng */
+.w-sub{white-space:nowrap;font-size:clamp(13px,3.8vw,15.5px);margin-left:-12px;margin-right:-12px}
+/* Thank you kiểu ảnh tạp chí: khung viền mảnh trong ảnh, tối dần ở hai mép, chữ nhỏ gọn thoáng, mặt hai bạn để trống ở giữa */
+.t-photo{aspect-ratio:5/4}
+.t-photo img{object-position:50% 34%}
+.t-photo::after{background:linear-gradient(180deg,rgba(18,12,9,.62) 0,rgba(18,12,9,.08) 30%,rgba(18,12,9,0) 50%,rgba(18,12,9,.12) 66%,rgba(18,12,9,.72) 100%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(18,12,9,.35))}
+.t-photo::before{content:"";position:absolute;z-index:2;inset:10px;border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.t-in{justify-content:space-between;padding:22px 20px 22px;text-shadow:0 1px 2px rgba(0,0,0,.45),0 2px 12px rgba(0,0,0,.3)}
+.t-kick{display:block;font:400 10.5px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.38em;text-transform:uppercase;opacity:.9}
+.t-in h2{margin:6px 0 0;font-size:clamp(40px,11vw,68px);line-height:1}
+.t-rule{display:block;width:40px;height:1px;margin:0 auto 10px;background:rgba(255,255,255,.7)}
+.t-in p{font-size:clamp(12.5px,3.5vw,17px);font-style:italic;line-height:1.6;letter-spacing:.01em}
+.t-sig{margin-top:4px;font-size:clamp(22px,6vw,32px);line-height:1}
+@media (min-width:900px){.t-photo{aspect-ratio:16/9}.t-photo::before{inset:16px}.t-in{padding:40px 40px 40px}.t-kick{font-size:12px}}
+@media (min-width:900px){.t-photo{width:min(860px,calc(100% - 64px));aspect-ratio:3/2}.t-photo img{object-position:50% 36%}}
